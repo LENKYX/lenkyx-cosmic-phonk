@@ -4984,3 +4984,14 @@ async function boot() {
 }
 
 void boot();
+
+
+// === ROBOZINHO ANTI-SONO (keep-alive) ===
+// Acorda o site a cada 10 minutos para NUNCA dormir!
+const SELF_URL = process.env.RENDER_EXTERNAL_URL || 'https://lenkyx-cosmic-phonk.onrender.com';
+setInterval(() => {
+  fetch(SELF_URL + '/api/state')
+    .then((r) => console.log('🤖 robozinho: site acordado!', r.status))
+    .catch(() => {});
+}, 10 * 60 * 1000);
+console.log('🤖 ROBOZINHO ANTI-SONO ATIVADO!');
