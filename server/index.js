@@ -269,8 +269,17 @@ app.get('/api/health', (req, res) => {
 // Versao do build em execucao (barrinha verde de atualizacao do app)
 app.get('/api/version', (req, res) => {
   try {
-    const assetsDir = path.join(DIST_DIR, 'assets');
-    const js = fs.readdirSync(assetsDir).filter((f) => /^index-.*\.js$/.test(f)).sort().pop() || '';
+    // CORREÇÃO v122: retornar o script de ENTRADA (o que a página realmente carrega!)
+    let js = '';
+    try {
+      const html = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
+      const m = html.match(/assets\/(index-[A-Za-z0-9_-]+\.js)/);
+      js = m ? m[1] : '';
+    } catch { /* ok */ }
+    if (!js) {
+      const assetsDir = path.join(DIST_DIR, 'assets');
+      js = fs.readdirSync(assetsDir).filter((f) => /^index-.*\.js$/.test(f)).sort().pop() || '';
+    }
     res.setHeader('Cache-Control', 'no-store');
     res.json({ js, t: Date.now() });
   } catch (err) {
