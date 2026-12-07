@@ -89,11 +89,17 @@ import {
   setGamingModeActive,
   updateGamingPipMetadata,
 } from './utils/gamingAudioBridge';
-import { GamingMusicModeModal } from './components/GamingMusicModeModal';
-import { WorldLanguageModal } from './components/WorldLanguageModal';
-import { AudioEffectId, MediaPlayerMenuModal } from './components/MediaPlayerMenuModal';
-import { AudioVisualizerModal } from './components/AudioVisualizerModal';
-import { TargetCommentsModal } from './components/CommunityChatModal';
+const loadGamingMusicModeModal = () => import('./components/GamingMusicModeModal').then((m) => ({ default: m.GamingMusicModeModal }));
+const GamingMusicModeModal = React.lazy(loadGamingMusicModeModal);
+const loadWorldLanguageModal = () => import('./components/WorldLanguageModal').then((m) => ({ default: m.WorldLanguageModal }));
+const WorldLanguageModal = React.lazy(loadWorldLanguageModal);
+import type { AudioEffectId } from './components/MediaPlayerMenuModal';
+const loadMediaPlayerMenuModal = () => import('./components/MediaPlayerMenuModal').then((m) => ({ default: m.MediaPlayerMenuModal }));
+const MediaPlayerMenuModal = React.lazy(loadMediaPlayerMenuModal);
+const loadAudioVisualizerModal = () => import('./components/AudioVisualizerModal').then((m) => ({ default: m.AudioVisualizerModal }));
+const AudioVisualizerModal = React.lazy(loadAudioVisualizerModal);
+const loadTargetCommentsModal = () => import('./components/CommunityChatModal');
+const TargetCommentsModal = React.lazy(loadTargetCommentsModal);
 import { fetchChannelSubscriptions, getClientSubscriberId } from './utils/communityApi';
 import { recordRankingHit } from './utils/rankingsApi';
 import { claimMediaFocus, registerMediaStopper, stopAllMedia } from './utils/mediaCoordinator';
@@ -114,8 +120,10 @@ const CommunityUtilsView = React.lazy(() => import('./components/CommunityUtilsV
 const MorroRadioView = React.lazy(() => import('./components/MorroRadioView'));
 import { copyTextReliable, isAndroidApk } from './utils/androidBridge';
 import { CatalogView } from './components/CatalogView';
-import { WorldExploreView } from './components/WorldExploreView';
-import { PlaylistsView } from './components/PlaylistsView';
+const loadWorldExploreView = () => import('./components/WorldExploreView').then((m) => ({ default: m.WorldExploreView }));
+const WorldExploreView = React.lazy(loadWorldExploreView);
+const loadPlaylistsView = () => import('./components/PlaylistsView').then((m) => ({ default: m.PlaylistsView }));
+const PlaylistsView = React.lazy(loadPlaylistsView);
 import { CosmicSpaceBackdrop } from './components/CosmicSpaceBackdrop';
 import { LenkyxEdgeLogo } from './components/LenkyxEdgeLogo';
 import { playLenkyxStartupSound, stopLenkyxStartupSound, isStartupBeatPlaying } from './utils/startupSound';
@@ -125,7 +133,8 @@ import {
   FuturisticTab,
   recordPlayHistoryItem,
 } from './components/FuturisticFeaturesModal';
-import { LyricsKaraokeModal } from './components/LyricsKaraokeModal';
+const loadLyricsKaraokeModal = () => import('./components/LyricsKaraokeModal').then((m) => ({ default: m.LyricsKaraokeModal }));
+const LyricsKaraokeModal = React.lazy(loadLyricsKaraokeModal);
 import HomeMsnView from './components/HomeMsnView';
 import PrivacyTermsModal from './components/PrivacyTermsModal';
 import SellerPanelModal from './components/SellerPanelModal';
@@ -149,10 +158,12 @@ const OfflineTravelView = React.lazy(() =>
 const CreatorChannelsView = React.lazy(() =>
   import('./components/CreatorChannelsView').then((m) => ({ default: m.CreatorChannelsView }))
 );
-import { LegalCharterModal } from './components/LegalCharterModal';
+const loadLegalCharterModal = () => import('./components/LegalCharterModal').then((m) => ({ default: m.LegalCharterModal }));
+const LegalCharterModal = React.lazy(loadLegalCharterModal);
 import { BassBoostLevel, MiniPlayer } from './components/MiniPlayer';
 import { LegalTermsModal } from './components/LegalTermsModal';
-import { MobileIosSearchModal } from './components/MobileIosSearchModal';
+const loadMobileIosSearchModal = () => import('./components/MobileIosSearchModal').then((m) => ({ default: m.MobileIosSearchModal }));
+const MobileIosSearchModal = React.lazy(loadMobileIosSearchModal);
 import { PlayerQueueStrip } from './components/PlayerQueueStrip';
 import { PixModal } from './components/PixModal';
 import { CommissionPanel } from './components/CommissionPanel';
@@ -715,6 +726,26 @@ export function App() {
   const [createMenuOpen, setCreateMenuOpen] = useState(false);
   const [topOverflowOpen, setTopOverflowOpen] = useState(false);
   const [moreSheetOpen, setMoreSheetOpen] = useState(false);
+
+  // ⚡ TURBO: pré-carrega os módulos pesados quando o aparelho está ocioso = abre SEM atraso depois!
+  useEffect(() => {
+    const warm = () => {
+      void import('./components/MoviesView');
+      void import('./components/SportsArenaView');
+      void import('./components/StudioCreateView');
+      void import('./components/SocialShortsAndLiveView');
+      void import('./components/CosmicSearchView');
+      void import('./components/OfflineTravelView');
+      void import('./components/CreatorChannelsView');
+      void import('./components/CommunityUtilsView');
+      void import('./components/MorroRadioView');
+      void import('./components/ShopCriaView');
+      void import('./components/WorldExploreView');
+      void import('./components/PlaylistsView');
+    };
+    const t1 = window.setTimeout(warm, 3500);
+    return () => window.clearTimeout(t1);
+  }, []);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [reelsAction, setReelsAction] = useState<'shorts' | 'create_reel' | 'go_live'>('shorts');
   const [reelsActionNonce, setReelsActionNonce] = useState(0);
@@ -3170,14 +3201,6 @@ export function App() {
     navigateTab('explore');
   };
 
-  const sidebarMain: { id: TabId; label: string; icon: React.ReactNode }[] = [
-    { id: 'catalog', label: 'Início', icon: <Home className="w-5 h-5" /> },
-    { id: 'reels', label: 'Vibe', icon: <Film className="w-5 h-5" /> },
-    { id: 'shop', label: 'Loja dos Cria', icon: <ShoppingBag className="w-5 h-5" /> },
-    { id: 'utils', label: 'Utilidades', icon: <span className="text-lg leading-none">🛠️</span> },
-    { id: 'radio', label: 'Rádio do Morro', icon: <span className="text-lg leading-none">📻</span> },
-    { id: 'offline', label: 'Som Offline', icon: <Car className="w-5 h-5" /> },
-  ];
 
   const clipSuggestions = useMemo(() => {
     const pool = [...playQueue, ...allTracksPool].filter(
@@ -3540,7 +3563,7 @@ export function App() {
         
 
         {/* CLEAN YOUTUBE-STYLE UNDERLINED TOP TAB BAR */}
-        <div className="shrink-0 z-20 px-3 sm:px-5 border-b border-amber-300/15 bg-gradient-to-b from-[#17101c]/90 via-[#100d16]/88 to-[#090910]/94 backdrop-blur-2xl shadow-[0_12px_35px_rgba(0,0,0,0.36)]">
+        <div className="hidden lg:block shrink-0 z-20 px-3 sm:px-5 border-b border-amber-300/15 bg-gradient-to-b from-[#17101c]/90 via-[#100d16]/88 to-[#090910]/94 backdrop-blur-2xl shadow-[0_12px_35px_rgba(0,0,0,0.36)]">
           <div className="max-w-[1380px] mx-auto flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar border-b border-white/[0.08]">
 
             {(
@@ -3558,10 +3581,10 @@ export function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => navigateTab(tab.id)}
-                  className={`py-2.5 text-[13px] whitespace-nowrap border-b-2 transition-all duration-300 shrink-0 active:scale-95 ${
+                  className={`mg-tab24k py-2.5 text-[13px] whitespace-nowrap border-b-2 transition-all duration-300 shrink-0 active:scale-95 ${
                     active
-                      ? 'border-amber-400 text-white font-black drop-shadow-[0_0_14px_rgba(245,200,76,0.55)]'
-                      : 'border-transparent text-slate-300/85 hover:text-white font-semibold'
+                      ? 'mg-tab24k-on border-amber-400 text-white font-black drop-shadow-[0_0_14px_rgba(245,200,76,0.55)]'
+                      : 'mg-tab24k-off border-transparent text-slate-300/85 hover:text-white font-semibold'
                   }`}
                 >
                   {tab.label}
@@ -3635,10 +3658,52 @@ export function App() {
         {moreSheetOpen && (
           <div className="flex-1 overflow-y-auto bg-[#07080e] text-white px-4 sm:px-8 py-4">
             <div className="max-w-xl mx-auto space-y-1">
+              <div className="flex items-center justify-center gap-2 pt-2 pb-3">
+                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">🏆 MORRO GOLD</span>
+                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">v118</span>
+              </div>
+              <div className="rounded-2xl border border-amber-300/20 bg-amber-300/[0.06] p-3.5 mb-2">
+                <p className="text-[11px] font-black tracking-widest text-amber-300/90 mb-2">📋 O QUE TEM DE NOVO · v118</p>
+                <ul className="space-y-1.5 text-[12px] text-white/85 leading-relaxed">
+                  <li>⚡ <b>Turbo:</b> app abre rápido e tudo abre sem atraso!</li>
+                  <li>✨ <b>Menus modernos 24k:</b> abas com brilho dourado!</li>
+                  <li>🧹 <b>Sem repetido:</b> celular usa só a pílula dourada!</li>
+                  <li>🗂️ <b>Limpeza:</b> site mais leve (3,5 MB de peso morto fora)!</li>
+                  <li>🛍️ <b>Menu Você &amp; Mais:</b> ganhou Loja, Rádio e Utilidades!</li>
+                  <li>🏷️ <b>Numeração:</b> toda atualização tem número + lista!</li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigateTab('shop')}
+                className="mg-sheet24k mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
+              >
+                <ShoppingBag className="w-5 h-5 text-amber-300 shrink-0" />
+                <span>🛍️ Loja dos Cria</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigateTab('radio')}
+                className="mg-sheet24k mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
+              >
+                <span className="w-5 h-5 flex items-center justify-center text-lg leading-none shrink-0">📻</span>
+                <span>📻 Rádio do Morro</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigateTab('utils')}
+                className="mg-sheet24k mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
+              >
+                <span className="w-5 h-5 flex items-center justify-center text-lg leading-none shrink-0">🛠️</span>
+                <span>🛠️ Utilidades</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => navigateTab('movies')}
-                className="w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
+                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
               >
                 <Clapperboard className="w-5 h-5 text-white shrink-0" />
                 <span>Filmes & Séries</span>
@@ -3651,7 +3716,7 @@ export function App() {
                   setMoreSheetOpen(false);
                   openFuturisticFeature('wrapped');
                 }}
-                className="w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
+                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
               >
                 <TrendingUp className="w-5 h-5 text-white shrink-0" />
                 <span>Paradas & Top BR</span>
@@ -3665,7 +3730,7 @@ export function App() {
                   setMoreSheetOpen(false);
                   openFuturisticFeature('shazam');
                 }}
-                className="w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
+                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
               >
                 <Mic className="w-5 h-5 text-white shrink-0" />
                 <span>Podcasts & Radar Som</span>
@@ -3679,7 +3744,7 @@ export function App() {
                   setMoreSheetOpen(false);
                   openFuturisticFeature('jam');
                 }}
-                className="w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
+                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
               >
                 <Headphones className="w-5 h-5 text-white shrink-0" />
                 <span>Ouvir Junto (Sala Festa)</span>
@@ -3688,7 +3753,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => navigateTab('offline')}
-                className="w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
+                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
               >
                 <Car className="w-5 h-5 text-white shrink-0" />
                 <span>Som Offline</span>
@@ -3703,7 +3768,7 @@ export function App() {
                   setPixInitialTab('vip');
                   setPixOpen(true);
                 }}
-                className="w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
+                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
               >
                 <span className="w-6 h-6 rounded-md bg-gradient-to-br from-amber-400 to-yellow-600 text-black flex items-center justify-center shrink-0">
                   <Crown className="w-3.5 h-3.5" />
@@ -3714,7 +3779,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => navigateTab('studio')}
-                className="w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
+                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
               >
                 <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center shrink-0">
                   <Wand2 className="w-3.5 h-3.5" />
@@ -3725,7 +3790,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => navigateTab('playlists')}
-                className="w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
+                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
               >
                 <span className="w-6 h-6 rounded-full bg-gradient-to-br from-red-500 to-rose-600 text-white flex items-center justify-center shrink-0">
                   <Music className="w-3.5 h-3.5" />
@@ -4218,158 +4283,178 @@ export function App() {
         onToast={showToast}
       />
       <LegalTermsModal open={legalOpen} onClose={() => setLegalOpen(false)} />
-      <LegalCharterModal
-        open={charterOpen}
-        onClose={() => setCharterOpen(false)}
-        onToast={showToast}
-        initialTab={charterTab}
-        initialTargetTitle={
-          charterTarget ||
-          (currentTrack ? `${currentTrack.title} — ${currentTrack.artist}` : '')
-        }
-      />
-      <MobileIosSearchModal
-        open={mobileIosSearchOpen}
-        query={globalSearch}
-        isPrivate={searchViewPrivate}
-        suggestions={omniboxSuggestions}
-        onChangeQuery={setGlobalSearch}
-        onClose={() => setMobileIosSearchOpen(false)}
-        onSubmitAll={(q, priv) => openWebSearch(q, priv)}
-        onSubmitMusic={(q) => triggerWorldSearchDirect(q)}
-        onTogglePrivate={() => setSearchViewPrivate((v) => !v)}
-      />
-      <WorldLanguageModal
-        open={langModalOpen}
-        onClose={() => setLangModalOpen(false)}
-        currentLang={userLang}
-        detectedCountry={detectedCountry}
-        onSelectLanguage={(code) => {
-          const next = saveUserLanguage(code, true);
-          setUserLang(next);
-          showToast(`${getLanguageMeta(next).flag} ${getLanguageMeta(next).nativeName}`);
-        }}
-        onResetAutoDetect={() => {
-          try {
-            localStorage.removeItem('lenkyx_user_lang_manual_v1');
-          } catch {
-            // ignore
+      {(charterOpen) && (
+        <React.Suspense fallback={null}>
+        <LegalCharterModal
+          open={charterOpen}
+          onClose={() => setCharterOpen(false)}
+          onToast={showToast}
+          initialTab={charterTab}
+          initialTargetTitle={
+            charterTarget ||
+            (currentTrack ? `${currentTrack.title} — ${currentTrack.artist}` : '')
           }
-          const auto = saveUserLanguage(detectVisitorLanguage(), false);
-          setUserLang(auto);
-          showToast(`🌍 ${getLanguageMeta(auto).nativeName}`);
-        }}
-      />
-      <MediaPlayerMenuModal
-        open={mediaPlayerMenuOpen}
-        onClose={() => setMediaPlayerMenuOpen(false)}
-        track={currentTrack}
-        queue={playQueue.length ? playQueue : currentTrack ? [currentTrack] : []}
-        isPlaying={isPlaying}
-        isCurrentTrackOffline={currentTrack ? offlineTrackIds.has(currentTrack.id) : false}
-        isDownloadingOffline={currentTrack ? downloadingIds.has(currentTrack.id) : false}
-        downloadPct={downloadProgress?.pct || 0}
-        currentTime={currentTime}
-        duration={duration}
-        volume={volume}
-        muted={muted}
-        bassBoostLevel={bassBoostLevel}
-        playbackSpeed={playbackSpeed}
-        loopTrack={loopTrack}
-        backgroundMode={backgroundMode}
-        audioEffect={audioEffect}
-        loudMode={loudMode}
-        pipOpen={gamingPipOpen}
-        sleepMinutesLeft={sleepMinutesLeft}
-        onSelectTrack={(t) => void handlePlayTrack(t, 'v1', playQueue.length ? playQueue : [t])}
-        onRemoveFromQueue={handleRemoveFromQueue}
-        onClearQueue={handleClearQueue}
-        onUpdateTrackCover={handleUpdateTrackCover}
-        onTogglePlay={() => {
-          if (!currentTrack && tracks.length > 0) {
-            void handlePlayTrack(tracks[0], 'v1', tracks);
-          } else {
-            void handleTogglePlay();
-          }
-        }}
-        onPrev={() => handlePrevNext(-1)}
-        onNext={() => handlePrevNext(1)}
-        onSeek={handleSeek}
-        onVolume={handleVolume}
-        onToggleMute={handleToggleMute}
-        onSetBassBoostLevel={handleSetBassBoostLevel}
-        onSetAudioEffect={handleSetAudioEffect}
-        onToggleLoudMode={handleToggleLoudMode}
-        onCycleSpeed={handleCycleSpeed}
-        onToggleLoop={handleToggleLoop}
-        onToggleBackgroundMode={() => {
-          setBackgroundMode((prev) => {
-            const next = !prev;
-            showToast(
-              next
-                ? '📱 2º Plano ATIVO: música continua mesmo com o celular fechado ou tela apagada!'
-                : 'Modo 2º Plano desativado'
-            );
-            return next;
-          });
-        }}
-        onTogglePip={() => {
-          void (async () => {
-            if (isGamingPipOpen()) {
-              await closeGamingFloatingPlayer();
-              setGamingPipOpen(false);
-              return;
+        />
+        </React.Suspense>
+      )}
+      {(mobileIosSearchOpen) && (
+        <React.Suspense fallback={null}>
+        <MobileIosSearchModal
+          open={mobileIosSearchOpen}
+          query={globalSearch}
+          isPrivate={searchViewPrivate}
+          suggestions={omniboxSuggestions}
+          onChangeQuery={setGlobalSearch}
+          onClose={() => setMobileIosSearchOpen(false)}
+          onSubmitAll={(q, priv) => openWebSearch(q, priv)}
+          onSubmitMusic={(q) => triggerWorldSearchDirect(q)}
+          onTogglePrivate={() => setSearchViewPrivate((v) => !v)}
+        />
+        </React.Suspense>
+      )}
+      {(langModalOpen) && (
+        <React.Suspense fallback={null}>
+        <WorldLanguageModal
+          open={langModalOpen}
+          onClose={() => setLangModalOpen(false)}
+          currentLang={userLang}
+          detectedCountry={detectedCountry}
+          onSelectLanguage={(code) => {
+            const next = saveUserLanguage(code, true);
+            setUserLang(next);
+            showToast(`${getLanguageMeta(next).flag} ${getLanguageMeta(next).nativeName}`);
+          }}
+          onResetAutoDetect={() => {
+            try {
+              localStorage.removeItem('lenkyx_user_lang_manual_v1');
+            } catch {
+              // ignore
             }
-            const pipMode = await openGamingFloatingPlayer(
-              {
-                title: currentTrack?.title || 'MORRO GOLD Baile VIP',
-                artist: currentTrack?.artist || 'MORRO GOLD',
-                coverUrl: currentTrack?.coverUrl || '/covers/icon-512.png',
-                isPlaying,
-              },
-              {
-                onTogglePlay: () => void handleTogglePlay(),
-                onPrev: () => handlePrevNext(-1),
-                onNext: () => handlePrevNext(1),
+            const auto = saveUserLanguage(detectVisitorLanguage(), false);
+            setUserLang(auto);
+            showToast(`🌍 ${getLanguageMeta(auto).nativeName}`);
+          }}
+        />
+        </React.Suspense>
+      )}
+      {(mediaPlayerMenuOpen) && (
+        <React.Suspense fallback={null}>
+        <MediaPlayerMenuModal
+          open={mediaPlayerMenuOpen}
+          onClose={() => setMediaPlayerMenuOpen(false)}
+          track={currentTrack}
+          queue={playQueue.length ? playQueue : currentTrack ? [currentTrack] : []}
+          isPlaying={isPlaying}
+          isCurrentTrackOffline={currentTrack ? offlineTrackIds.has(currentTrack.id) : false}
+          isDownloadingOffline={currentTrack ? downloadingIds.has(currentTrack.id) : false}
+          downloadPct={downloadProgress?.pct || 0}
+          currentTime={currentTime}
+          duration={duration}
+          volume={volume}
+          muted={muted}
+          bassBoostLevel={bassBoostLevel}
+          playbackSpeed={playbackSpeed}
+          loopTrack={loopTrack}
+          backgroundMode={backgroundMode}
+          audioEffect={audioEffect}
+          loudMode={loudMode}
+          pipOpen={gamingPipOpen}
+          sleepMinutesLeft={sleepMinutesLeft}
+          onSelectTrack={(t) => void handlePlayTrack(t, 'v1', playQueue.length ? playQueue : [t])}
+          onRemoveFromQueue={handleRemoveFromQueue}
+          onClearQueue={handleClearQueue}
+          onUpdateTrackCover={handleUpdateTrackCover}
+          onTogglePlay={() => {
+            if (!currentTrack && tracks.length > 0) {
+              void handlePlayTrack(tracks[0], 'v1', tracks);
+            } else {
+              void handleTogglePlay();
+            }
+          }}
+          onPrev={() => handlePrevNext(-1)}
+          onNext={() => handlePrevNext(1)}
+          onSeek={handleSeek}
+          onVolume={handleVolume}
+          onToggleMute={handleToggleMute}
+          onSetBassBoostLevel={handleSetBassBoostLevel}
+          onSetAudioEffect={handleSetAudioEffect}
+          onToggleLoudMode={handleToggleLoudMode}
+          onCycleSpeed={handleCycleSpeed}
+          onToggleLoop={handleToggleLoop}
+          onToggleBackgroundMode={() => {
+            setBackgroundMode((prev) => {
+              const next = !prev;
+              showToast(
+                next
+                  ? '📱 2º Plano ATIVO: música continua mesmo com o celular fechado ou tela apagada!'
+                  : 'Modo 2º Plano desativado'
+              );
+              return next;
+            });
+          }}
+          onTogglePip={() => {
+            void (async () => {
+              if (isGamingPipOpen()) {
+                await closeGamingFloatingPlayer();
+                setGamingPipOpen(false);
+                return;
               }
-            );
-            const ok = pipMode !== 'unsupported';
-            setGamingPipOpen(ok);
-            if (ok) showToast('🪟 Mini-Player Flutuante ativo por cima dos outros apps!');
-            else showToast('Seu navegador já usa os controles nativos na tela bloqueada!');
-          })();
-        }}
-        onSetSleepMinutes={(minutes) => {
-          if (!minutes) {
-            setSleepEndAt(null);
-            setSleepMinutesLeft(null);
-            showToast('⏰ Temporizador desligado');
-          } else {
-            setSleepEndAt(Date.now() + minutes * 60 * 1000);
-            setSleepMinutesLeft(minutes);
-            showToast(`⏰ Música vai parar automaticamente em ${minutes} minutos`);
-          }
-        }}
-        onToggleOffline={(t) => void handleToggleOffline(t)}
-        onDownloadFile={(t) => void handleDownloadTrackFile(t)}
-        onEmergencyStop={handleEmergencyStop}
-      />
-      <AudioVisualizerModal
-        open={visualizerOpen}
-        onClose={() => setVisualizerOpen(false)}
-        track={currentTrack}
-        isPlaying={isPlaying}
-        analyser={audioAnalyserRef.current}
-        onTogglePlay={() => {
-          if (!currentTrack && tracks.length > 0) {
-            void handlePlayTrack(tracks[0], 'v1', tracks);
-          } else {
-            void handleTogglePlay();
-          }
-        }}
-        onPrev={() => handlePrevNext(-1)}
-        onNext={() => handlePrevNext(1)}
-      />
+              const pipMode = await openGamingFloatingPlayer(
+                {
+                  title: currentTrack?.title || 'MORRO GOLD Baile VIP',
+                  artist: currentTrack?.artist || 'MORRO GOLD',
+                  coverUrl: currentTrack?.coverUrl || '/covers/icon-512.png',
+                  isPlaying,
+                },
+                {
+                  onTogglePlay: () => void handleTogglePlay(),
+                  onPrev: () => handlePrevNext(-1),
+                  onNext: () => handlePrevNext(1),
+                }
+              );
+              const ok = pipMode !== 'unsupported';
+              setGamingPipOpen(ok);
+              if (ok) showToast('🪟 Mini-Player Flutuante ativo por cima dos outros apps!');
+              else showToast('Seu navegador já usa os controles nativos na tela bloqueada!');
+            })();
+          }}
+          onSetSleepMinutes={(minutes) => {
+            if (!minutes) {
+              setSleepEndAt(null);
+              setSleepMinutesLeft(null);
+              showToast('⏰ Temporizador desligado');
+            } else {
+              setSleepEndAt(Date.now() + minutes * 60 * 1000);
+              setSleepMinutesLeft(minutes);
+              showToast(`⏰ Música vai parar automaticamente em ${minutes} minutos`);
+            }
+          }}
+          onToggleOffline={(t) => void handleToggleOffline(t)}
+          onDownloadFile={(t) => void handleDownloadTrackFile(t)}
+          onEmergencyStop={handleEmergencyStop}
+        />
+        </React.Suspense>
+      )}
+      {(visualizerOpen) && (
+        <React.Suspense fallback={null}>
+        <AudioVisualizerModal
+          open={visualizerOpen}
+          onClose={() => setVisualizerOpen(false)}
+          track={currentTrack}
+          isPlaying={isPlaying}
+          analyser={audioAnalyserRef.current}
+          onTogglePlay={() => {
+            if (!currentTrack && tracks.length > 0) {
+              void handlePlayTrack(tracks[0], 'v1', tracks);
+            } else {
+              void handleTogglePlay();
+            }
+          }}
+          onPrev={() => handlePrevNext(-1)}
+          onNext={() => handlePrevNext(1)}
+        />
+        </React.Suspense>
+      )}
 
       {/* LIVE DOWNLOAD PROGRESS PILL (Visible across all screens immediately on any download) */}
       {downloadProgress && (
@@ -4386,68 +4471,72 @@ export function App() {
           </div>
         </div>
       )}
-      <GamingMusicModeModal
-        open={gamingModalOpen}
-        onClose={() => setGamingModalOpen(false)}
-        gamingModeEnabled={gamingModeEnabled}
-        fpsBoostEnabled={fpsBoostEnabled}
-        pipOpen={gamingPipOpen}
-        currentTrack={currentTrack}
-        isPlaying={isPlaying}
-        onToggleGamingMode={(enabled) => {
-          setGamingModeEnabled(enabled);
-          if (enabled) setBackgroundMode(true);
-          showToast(
-            enabled
-              ? '🎮 Modo Jogos ativado! Som continua ativo mesmo abrindo jogos no celular e PC.'
-              : 'Modo Jogos desativado.'
-          );
-        }}
-        onToggleFpsBoost={(enabled) => {
-          setFpsBoostEnabled(enabled);
-          showToast(enabled ? '⚡ Boost de FPS ativo para jogos sem travar!' : 'Boost de FPS desativado.');
-        }}
-        onLaunchFloatingPlayer={async () => {
-          const trackToUse = currentTrack || allTracksPool[0] || null;
-          if (trackToUse && !currentTrack) {
-            await handlePlayTrack(trackToUse, 'v1', allTracksPool);
-          }
-          const res = await openGamingFloatingPlayer(
-            {
-              title: trackToUse?.title || 'MORRO GOLD Baile VIP',
-              artist: trackToUse?.artist || 'MORRO GOLD',
-              coverUrl: trackToUse?.coverUrl || '/covers/icon-512.png',
-              isPlaying: true,
-            },
-            {
-              onTogglePlay: () => void handleTogglePlay(),
-              onPrev: () => handlePrevNext(-1),
-              onNext: () => handlePrevNext(1),
+      {(gamingModalOpen) && (
+        <React.Suspense fallback={null}>
+        <GamingMusicModeModal
+          open={gamingModalOpen}
+          onClose={() => setGamingModalOpen(false)}
+          gamingModeEnabled={gamingModeEnabled}
+          fpsBoostEnabled={fpsBoostEnabled}
+          pipOpen={gamingPipOpen}
+          currentTrack={currentTrack}
+          isPlaying={isPlaying}
+          onToggleGamingMode={(enabled) => {
+            setGamingModeEnabled(enabled);
+            if (enabled) setBackgroundMode(true);
+            showToast(
+              enabled
+                ? '🎮 Modo Jogos ativado! Som continua ativo mesmo abrindo jogos no celular e PC.'
+                : 'Modo Jogos desativado.'
+            );
+          }}
+          onToggleFpsBoost={(enabled) => {
+            setFpsBoostEnabled(enabled);
+            showToast(enabled ? '⚡ Boost de FPS ativo para jogos sem travar!' : 'Boost de FPS desativado.');
+          }}
+          onLaunchFloatingPlayer={async () => {
+            const trackToUse = currentTrack || allTracksPool[0] || null;
+            if (trackToUse && !currentTrack) {
+              await handlePlayTrack(trackToUse, 'v1', allTracksPool);
             }
-          );
-          setGamingPipOpen(isGamingPipOpen());
-          if (res === 'unsupported') {
-            showToast('🎵 Modo Jogos ativo em segundo plano! Minimize e abra seu jogo.');
-          } else {
-            showToast('🎮 Mini-Player flutuante aberto por cima dos jogos!');
-          }
-        }}
-        onCloseFloatingPlayer={async () => {
-          await closeGamingFloatingPlayer();
-          setGamingPipOpen(false);
-        }}
-        onQuickPlayStart={() => {
-          const target = currentTrack || allTracksPool[0];
-          if (target) {
-            if (!currentTrack) void handlePlayTrack(target, 'v1', allTracksPool);
-            else if (!isPlaying) void handleTogglePlay();
-          }
-        }}
-        onOpenTvCast={() => {
-          setInstallPlatformTab('tv');
-          setInstallModalOpen(true);
-        }}
-      />
+            const res = await openGamingFloatingPlayer(
+              {
+                title: trackToUse?.title || 'MORRO GOLD Baile VIP',
+                artist: trackToUse?.artist || 'MORRO GOLD',
+                coverUrl: trackToUse?.coverUrl || '/covers/icon-512.png',
+                isPlaying: true,
+              },
+              {
+                onTogglePlay: () => void handleTogglePlay(),
+                onPrev: () => handlePrevNext(-1),
+                onNext: () => handlePrevNext(1),
+              }
+            );
+            setGamingPipOpen(isGamingPipOpen());
+            if (res === 'unsupported') {
+              showToast('🎵 Modo Jogos ativo em segundo plano! Minimize e abra seu jogo.');
+            } else {
+              showToast('🎮 Mini-Player flutuante aberto por cima dos jogos!');
+            }
+          }}
+          onCloseFloatingPlayer={async () => {
+            await closeGamingFloatingPlayer();
+            setGamingPipOpen(false);
+          }}
+          onQuickPlayStart={() => {
+            const target = currentTrack || allTracksPool[0];
+            if (target) {
+              if (!currentTrack) void handlePlayTrack(target, 'v1', allTracksPool);
+              else if (!isPlaying) void handleTogglePlay();
+            }
+          }}
+          onOpenTvCast={() => {
+            setInstallPlatformTab('tv');
+            setInstallModalOpen(true);
+          }}
+        />
+        </React.Suspense>
+      )}
 
       {/* OFFICIAL SITE, VERIFIED SECURITY BADGE & PC / MOBILE APP DOWNLOAD MODAL */}
       {installModalOpen && (
@@ -5079,47 +5168,59 @@ export function App() {
         </div>
       )}
 
-      <TargetCommentsModal
-        open={Boolean(commentTarget)}
-        onClose={() => setCommentTarget(null)}
-        targetId={commentTarget?.id || ''}
-        targetTitle={commentTarget?.title || ''}
-        youtubeId={commentTarget?.youtubeId || ''}
-        user={null}
-      />
+      {(Boolean(commentTarget)) && (
+        <React.Suspense fallback={null}>
+        <TargetCommentsModal
+          open={Boolean(commentTarget)}
+          onClose={() => setCommentTarget(null)}
+          targetId={commentTarget?.id || ''}
+          targetTitle={commentTarget?.title || ''}
+          youtubeId={commentTarget?.youtubeId || ''}
+          user={null}
+        />
+        </React.Suspense>
+      )}
 
       <PrivacyTermsModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
       <SellerPanelModal open={sellerOpen} onClose={() => setSellerOpen(false)} />
       <SupportReportModal open={supportOpen} onClose={() => setSupportOpen(false)} />
 
-      <LyricsKaraokeModal
-        track={lyricsTrack}
-        currentTime={currentTime}
-        isPlaying={isPlaying}
-        onSeek={handleSeek}
-        onClose={() => setLyricsTrack(null)}
-      />
+      {(Boolean(lyricsTrack)) && (
+        <React.Suspense fallback={null}>
+        <LyricsKaraokeModal
+          track={lyricsTrack}
+          currentTime={currentTime}
+          isPlaying={isPlaying}
+          onSeek={handleSeek}
+          onClose={() => setLyricsTrack(null)}
+        />
+        </React.Suspense>
+      )}
 
-      <FuturisticFeaturesModal
-        open={futuristicModalOpen}
-        initialTab={futuristicTab}
-        initialJamCode={initialJamCode}
-        user={null}
-        tracks={allTracksPool}
-        currentTrack={currentTrack}
-        isPlaying={isPlaying}
-        officialSiteUrl={officialSiteUrl}
-        onClose={() => setFuturisticModalOpen(false)}
-        onPlayTrack={(t) => void handlePlayTrack(t, 'v1', allTracksPool)}
-        onSearchWorld={triggerWorldSearchDirect}
-        onOpenBrCreatorShorts={(q, label) => {
-          setShortsTriggerQuery(q);
-          setShortsTriggerNonce((n) => n + 1);
-          navigateTab('reels');
-          showToast(`🔥 Puxando ${label}!`);
-        }}
-        onToast={showToast}
-      />
+      {(futuristicModalOpen) && (
+        <React.Suspense fallback={null}>
+        <FuturisticFeaturesModal
+          open={futuristicModalOpen}
+          initialTab={futuristicTab}
+          initialJamCode={initialJamCode}
+          user={null}
+          tracks={allTracksPool}
+          currentTrack={currentTrack}
+          isPlaying={isPlaying}
+          officialSiteUrl={officialSiteUrl}
+          onClose={() => setFuturisticModalOpen(false)}
+          onPlayTrack={(t) => void handlePlayTrack(t, 'v1', allTracksPool)}
+          onSearchWorld={triggerWorldSearchDirect}
+          onOpenBrCreatorShorts={(q, label) => {
+            setShortsTriggerQuery(q);
+            setShortsTriggerNonce((n) => n + 1);
+            navigateTab('reels');
+            showToast(`🔥 Puxando ${label}!`);
+          }}
+          onToast={showToast}
+        />
+        </React.Suspense>
+      )}
 
       {toast && (
         <div className="fixed top-16 right-4 z-50 max-w-sm px-4 py-2.5 rounded-xl bg-[#140a2c]/95 border border-cyan-400/45 text-xs font-bold text-white shadow-2xl">

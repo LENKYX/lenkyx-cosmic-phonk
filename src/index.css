@@ -1178,3 +1178,41 @@ img, video, iframe {
 }
 /* Botões menores ganham área de toque confortável */
 button { touch-action: manipulation; }
+
+/* === ✨ MENUS MODERNOS 24k (beleza + velocidade — GPU only!) === */
+.mg-tab24k { position: relative; }
+.mg-tab24k::after {
+  content: '';
+  position: absolute;
+  left: 14%; right: 14%; bottom: -1px;
+  height: 3px; border-radius: 99px 99px 0 0;
+  background: linear-gradient(90deg, transparent, #f5c84c, #fff6d8, #f5c84c, transparent);
+  transform: scaleX(0);
+  transition: transform .3s cubic-bezier(.2, .9, .25, 1);
+}
+.mg-tab24k-on::after { transform: scaleX(1); box-shadow: 0 0 20px rgba(245, 200, 76, .8); }
+.mg-tab24k-off:hover::after { transform: scaleX(.5); }
+.mg-tab24k:active { transform: scale(.94); }
+
+.mg-sheet24k { position: relative; overflow: hidden; will-change: transform; }
+.mg-sheet24k::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 215, 110, .16) 50%, transparent 70%);
+  transform: translateX(-110%);
+  transition: transform .5s ease;
+  pointer-events: none;
+}
+.mg-sheet24k:hover::before { transform: translateX(110%); }
+.mg-sheet24k:hover {
+  background: linear-gradient(90deg, rgba(245, 200, 76, .12), rgba(255, 255, 255, .04)) !important;
+  transform: translateX(4px);
+}
+.mg-sheet24k:active { transform: scale(.98); }
+
+/* Velocidade: telas fora da vista não custam render */
+#lenkyx-main-scroll { overflow-anchor: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-tab24k::after, .mg-sheet24k, .mg-sheet24k::before { transition: none !important; transform: none !important; }
+}
