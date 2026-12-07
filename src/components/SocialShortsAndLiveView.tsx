@@ -1471,7 +1471,7 @@ export const SocialShortsAndLiveView: React.FC<Props> = ({
       const dur = Math.round(probeVideo.duration || 0);
       URL.revokeObjectURL(probeUrl);
       if (dur > 180) {
-        onToast('⏱️ Reels aceitam apenas vídeos curtos de até 3:00 (padrão YouTube Shorts).');
+        onToast('⏱️ O Vibe aceita apenas vídeos curtos de até 3:00 (padrão YouTube Shorts).');
         return;
       }
       setNewShortDurationSec(dur);
@@ -1518,7 +1518,7 @@ export const SocialShortsAndLiveView: React.FC<Props> = ({
     e.preventDefault();
     if (!newShortTitle.trim() || publishingShort) return;
     if (newShortDurationSec > 180) {
-      onToast('⏱️ Reels permitem apenas vídeos curtos de até 3:00.');
+      onToast('⏱️ O Vibe permite apenas vídeos curtos de até 3:00.');
       return;
     }
     setPublishingShort(true);
@@ -2005,7 +2005,7 @@ export const SocialShortsAndLiveView: React.FC<Props> = ({
                 onClick={() => openShortIndividual(activeIndex)}
                 className="px-4 py-2 rounded-full bg-gradient-to-r from-amber-400 to-cyan-400 text-black text-xs font-black flex items-center gap-1.5 shadow-[0_0_24px_rgba(250,204,21,0.35)] hover:brightness-110 transition"
               >
-                <Play className="w-3.5 h-3.5 fill-black" /> Assistir Reels Agora
+                <Play className="w-3.5 h-3.5 fill-black" /> Assistir Vibe Agora
               </button>
             )}
             <button
@@ -2131,7 +2131,7 @@ export const SocialShortsAndLiveView: React.FC<Props> = ({
         {/* ALIGNED YOUTUBE SHORTS GRID (Click any Reel -> Opens 1-by-1 Vertical Fullscreen Player!) */}
         {shortsLoading && shorts.length === 0 ? (
           <div className="py-16 text-center text-xs text-cyan-300 font-bold">
-            🌍 Buscando Reels verificados e alinhando sua grade...
+            🌍 Buscando Vibes verificados e alinhando sua grade...
           </div>
         ) : visibleShorts.length === 0 ? (
           <div className="py-12 text-center rounded-2xl cosmic-card-3d space-y-2">
@@ -2261,7 +2261,7 @@ export const SocialShortsAndLiveView: React.FC<Props> = ({
             }`}
           >
             <Film className="w-3.5 h-3.5" />
-            <span>Reels & Shorts</span>
+            <span>Vibe & Shorts</span>
           </button>
           {subTab !== 'shorts' && (
             <span className="text-xs font-black text-amber-200 truncate">
@@ -2274,7 +2274,7 @@ export const SocialShortsAndLiveView: React.FC<Props> = ({
           type="button"
           onClick={() => setHubMoreOpen((v) => !v)}
           className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-black text-white flex items-center gap-1.5 transition shrink-0"
-          title="Mais funções de Reels, Lives e Estúdio"
+          title="Mais funções do Vibe, Lives e Estúdio"
         >
           <MoreVertical className="w-4 h-4" />
           <span>Mais</span>
@@ -2290,7 +2290,7 @@ export const SocialShortsAndLiveView: React.FC<Props> = ({
               }}
               className="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-white flex items-center gap-2"
             >
-              <Film className="w-4 h-4 text-amber-300" /> Reels & Shorts
+              <Film className="w-4 h-4 text-amber-300" /> Vibe & Shorts
             </button>
             <button
               type="button"
@@ -2986,7 +2986,7 @@ export const SocialShortsAndLiveView: React.FC<Props> = ({
                         : 'bg-white/10 text-purple-100 hover:bg-white/20'
                     }`}
                   >
-                    Reels / Shorts ({creatorProfile.shorts.length})
+                    Vibe / Shorts ({creatorProfile.shorts.length})
                   </button>
                   <button
                     type="button"
