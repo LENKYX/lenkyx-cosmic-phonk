@@ -1216,3 +1216,136 @@ button { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) {
   .mg-tab24k::after, .mg-sheet24k, .mg-sheet24k::before { transition: none !important; transform: none !important; }
 }
+
+/* ================= ERA FUTURISTA 24k (conceito aprovado!) ================= */
+/* Fundo cósmico preto + brilho dourado ambiente */
+body {
+  background:
+    radial-gradient(1100px 520px at 82% -8%, rgba(245, 200, 76, .13), transparent 62%),
+    radial-gradient(900px 480px at -12% 108%, rgba(245, 200, 76, .09), transparent 60%),
+    linear-gradient(180deg, #0b0810 0%, #070412 52%, #050309 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Partículas douradas flutuando (leve, GPU-only!) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -60px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .5;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, rgba(255, 215, 120, .55), transparent 60%),
+    radial-gradient(1.6px 1.6px at 78% 12%, rgba(255, 215, 120, .42), transparent 60%),
+    radial-gradient(1.8px 1.8px at 58% 42%, rgba(255, 215, 120, .38), transparent 60%),
+    radial-gradient(1.4px 1.4px at 28% 66%, rgba(255, 215, 120, .45), transparent 60%),
+    radial-gradient(2px 2px at 86% 74%, rgba(255, 215, 120, .36), transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 88%, rgba(255, 215, 120, .4), transparent 60%),
+    radial-gradient(1.7px 1.7px at 68% 58%, rgba(255, 215, 120, .3), transparent 60%),
+    radial-gradient(1.3px 1.3px at 8% 44%, rgba(255, 215, 120, .34), transparent 60%);
+  background-size: 100% 100%;
+  animation: mg24k-drift 26s ease-in-out infinite alternate;
+}
+@keyframes mg24k-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-14px, 16px, 0); }
+}
+
+/* Títulos dourados gravados (para qualquer .mg-gold-title) */
+.mg-gold-title,
+.mg24k-taskbar + * h2 {
+  background: linear-gradient(180deg, #fff3cf 8%, #f5c84c 55%, #b98a1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Vidro futurista: painéis escuros com borda dourada fina luminosa */
+.mg-glass-24k,
+.mg24k-taskbar {
+  background: linear-gradient(165deg, rgba(24, 18, 30, .72), rgba(10, 8, 16, .82)) !important;
+  border: 1px solid rgba(245, 200, 76, .26);
+  box-shadow:
+    0 0 0 1px rgba(255, 215, 120, .05),
+    0 10px 34px rgba(0, 0, 0, .5),
+    0 0 26px rgba(245, 200, 76, .12);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+}
+
+/* Pílula dourada v114 — anel de brilho novo */
+nav.mg24k-taskbar {
+  border: 1px solid rgba(245, 200, 76, .38) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 215, 120, .08),
+    0 14px 40px rgba(0, 0, 0, .55),
+    0 0 34px rgba(245, 200, 76, .22) !important;
+}
+nav.mg24k-taskbar button {
+  border-radius: 16px;
+  transition: transform .18s cubic-bezier(.2, .9, .25, 1), background .22s ease, box-shadow .22s ease;
+}
+nav.mg24k-taskbar button:hover {
+  background: rgba(255, 200, 80, .16) !important;
+  box-shadow: 0 0 18px rgba(245, 200, 76, .3);
+  transform: translateY(-1px);
+}
+nav.mg24k-taskbar button:active { transform: scale(.92); }
+
+/* Botões: ouro líquido com brilho que passa */
+.mg-btn-24k {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f7d479 0%, #f5c84c 42%, #d9a52d 100%);
+  color: #241a05;
+  font-weight: 900;
+  box-shadow: 0 6px 22px rgba(245, 200, 76, .32), inset 0 1px 0 rgba(255, 255, 255, .55);
+  transition: transform .16s ease, box-shadow .2s ease;
+}
+.mg-btn-24k:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(245, 200, 76, .45); }
+.mg-btn-24k:active { transform: scale(.97); }
+.mg-btn-24k::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, .55) 50%, transparent 68%);
+  transform: translateX(-120%);
+  transition: transform .55s ease;
+  pointer-events: none;
+}
+.mg-btn-24k:hover::after { transform: translateX(120%); }
+
+/* Cards do sheet/menu: filete dourado à esquerda no hover */
+.mg-sheet24k { border-radius: 16px; }
+.mg-sheet24k::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 18%; bottom: 18%;
+  width: 3px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, transparent, #f5c84c, transparent);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.mg-sheet24k:hover::after { opacity: 1; }
+
+/* Seleção de texto dourada + barras de rolagem refinadas */
+::selection { background: rgba(245, 200, 76, .85); color: #17100a; }
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-track { background: rgba(255, 255, 255, .03); }
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(245, 200, 76, .55), rgba(185, 138, 31, .45));
+  border-radius: 99px;
+  border: 2px solid transparent;
+}
+
+/* Microinteração global: toque com vida */
+button { transition: transform .16s cubic-bezier(.2, .9, .25, 1); }
+button:active { transform: scale(.965); }
+
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none !important; }
+  .mg-btn-24k::after, button { transition: none !important; }
+}
