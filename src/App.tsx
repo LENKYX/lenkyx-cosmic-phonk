@@ -3660,18 +3660,19 @@ export function App() {
             <div className="max-w-xl mx-auto space-y-1">
               <div className="flex items-center justify-center gap-2 pt-2 pb-3">
                 <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">🏆 MORRO GOLD</span>
-                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">v119</span>
+                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">v120</span>
               </div>
               <div className="rounded-2xl border border-amber-300/20 bg-amber-300/[0.06] p-3.5 mb-2">
-                <p className="text-[11px] font-black tracking-widest text-amber-300/90 mb-2">📋 O QUE TEM DE NOVO · v119</p>
+                <p className="text-[11px] font-black tracking-widest text-amber-300/90 mb-2">📋 O QUE TEM DE NOVO · v120</p>
                 <ul className="space-y-1.5 text-[12px] text-white/85 leading-relaxed">
                   <li>⚡ <b>Turbo:</b> app abre rápido e tudo abre sem atraso!</li>
                   <li>✨ <b>Menus modernos 24k:</b> abas com brilho dourado!</li>
                   <li>🧹 <b>Sem repetido:</b> celular usa só a pílula dourada!</li>
                   <li>🛍️ <b>Menu Você &amp; Mais:</b> tem Loja, Rádio e Utilidades!</li>
+                  <li>🔗 <b>Compartilhamento TOP:</b> link lindo no WhatsApp!</li>
+                  <li>🛡️ <b>Segurança:</b> headers de proteção novos!</li>
                   <li>🎬 <b>Vibe:</b> nome "Vibe" em tudo (sem "Reels")!</li>
-                  <li>🗑️ <b>Limpeza total:</b> 15 códigos velhos guardados!</li>
-                  <li>🏷️ <b>v119:</b> arrumado automaticamente pra você!</li>
+                  <li>🏷️ <b>v120:</b> auditado pelos padrões dos especialistas!</li>
                 </ul>
               </div>
               <button
