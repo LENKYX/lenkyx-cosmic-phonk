@@ -3571,8 +3571,6 @@ export function App() {
                 { id: 'catalog', label: 'Início' },
                 { id: 'reels', label: 'Vibe' },
                 { id: 'radio', label: '📻 Rádio' },
-                { id: 'shop', label: 'Loja' },
-                { id: 'utils', label: 'Utilidades' },
               ] as { id: TabId; label: string }[]
             ).map((tab) => {
               const active = !moreSheetOpen && activeTab === tab.id;
@@ -3591,67 +3589,8 @@ export function App() {
                 </button>
               );
             })}
-            <button
-              type="button"
-              onClick={() => setCatRowOpen((v) => !v)}
-              className={`py-2.5 text-[13px] font-semibold whitespace-nowrap border-b-2 transition shrink-0 flex items-center gap-1 ${
-                catRowOpen
-                  ? 'border-amber-400 text-white'
-                  : 'border-transparent text-slate-300/85 hover:text-white'
-              }`}
-              title="Mostrar ou ocultar as categorias"
-            >
-              ▾ Categorias
-            </button>
           </div>
 
-          {/* CATEGORIAS (recolhidas por padrão — toque em "Categorias" para abrir) */}
-          {!moreSheetOpen && catRowOpen && (
-            <div className="max-w-[1380px] mx-auto flex items-center gap-2 py-2 border-t border-white/[0.06]">
-              <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto no-scrollbar">
-              {(
-                [
-                  {
-                    id: 'funk',
-                    label: 'Funk & Baile',
-                    run: () => triggerWorldSearchDirect('funk 2026 favela baile'),
-                  },
-                  {
-                    id: 'rap',
-                    label: 'Rap & Trap',
-                    run: () => triggerWorldSearchDirect('rap trap brasil 2026'),
-                  },
-                  {
-                    id: 'pagode',
-                    label: 'Pagode',
-                    run: () => triggerWorldSearchDirect('pagode 2026 menos e mais'),
-                  },
-                  { id: 'filmes', label: 'Filmes & Animes', run: () => navigateTab('movies') },
-                ] as { id: string; label: string; run: () => void }[]
-              ).map((chip) => {
-                const selected = activeYtChip === chip.id;
-                return (
-                  <button
-                    key={chip.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveYtChip(chip.id);
-                      chip.run();
-                    }}
-                    className={`px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition shrink-0 focus-visible:ring-2 focus-visible:ring-amber-400 ${
-                      selected
-                        ? 'bg-white text-black shadow'
-                        : 'bg-white/[0.09] hover:bg-white/[0.18] text-slate-100'
-                    }`}
-                  >
-                    {chip.label}
-                  </button>
-                );
-              })}
-              </div>
-
-            </div>
-          )}
         </div>
 
         {/* YOUTUBE-STYLE "MAIS" CLEAN TWO-SECTION MENU */}
@@ -3660,46 +3599,28 @@ export function App() {
             <div className="max-w-xl mx-auto space-y-1">
               <div className="flex items-center justify-center gap-2 pt-2 pb-3">
                 <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">🏆 MORRO GOLD</span>
-                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">v120</span>
+                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">v121</span>
               </div>
               <div className="rounded-2xl border border-amber-300/20 bg-amber-300/[0.06] p-3.5 mb-2">
-                <p className="text-[11px] font-black tracking-widest text-amber-300/90 mb-2">📋 O QUE TEM DE NOVO · v120</p>
+                <p className="text-[11px] font-black tracking-widest text-amber-300/90 mb-2">📋 O QUE TEM DE NOVO · v121</p>
                 <ul className="space-y-1.5 text-[12px] text-white/85 leading-relaxed">
                   <li>⚡ <b>Turbo:</b> app abre rápido e tudo abre sem atraso!</li>
                   <li>✨ <b>Menus modernos 24k:</b> abas com brilho dourado!</li>
                   <li>🧹 <b>Sem repetido:</b> celular usa só a pílula dourada!</li>
                   <li>🛍️ <b>Menu Você &amp; Mais:</b> tem Loja, Rádio e Utilidades!</li>
-                  <li>🔗 <b>Compartilhamento TOP:</b> link lindo no WhatsApp!</li>
-                  <li>🛡️ <b>Segurança:</b> headers de proteção novos!</li>
-                  <li>🎬 <b>Vibe:</b> nome "Vibe" em tudo (sem "Reels")!</li>
-                  <li>🏷️ <b>v120:</b> auditado pelos padrões dos especialistas!</li>
+                  <li>🧹 <b>Menus limpos:</b> só Início, Vibe e Rádio!</li>
+                  <li>🛍️ <b>Loja &amp; Utilidades:</b> fora dos menus (ficam na Home!)</li>
+                  <li>🗂️ <b>Categorias:</b> fora do topo!</li>
+                  <li>🏷️ <b>v121:</b> organizado do seu jeito!</li>
                 </ul>
               </div>
               <button
                 type="button"
-                onClick={() => navigateTab('shop')}
-                className="mg-sheet24k mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
-              >
-                <ShoppingBag className="w-5 h-5 text-amber-300 shrink-0" />
-                <span>🛍️ Loja dos Cria</span>
-              </button>
-
-              <button
-                type="button"
                 onClick={() => navigateTab('radio')}
-                className="mg-sheet24k mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
+                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
               >
                 <span className="w-5 h-5 flex items-center justify-center text-lg leading-none shrink-0">📻</span>
                 <span>📻 Rádio do Morro</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigateTab('utils')}
-                className="mg-sheet24k mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
-              >
-                <span className="w-5 h-5 flex items-center justify-center text-lg leading-none shrink-0">🛠️</span>
-                <span>🛠️ Utilidades</span>
               </button>
 
               <button
