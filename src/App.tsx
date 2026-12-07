@@ -312,7 +312,7 @@ export function App() {
 
   // Detecta atualizacao nova no servidor (reinicia sozinho com a barrinha verde)
   useEffect(() => {
-    const myName = (Array.from(document.scripts).map((s) => s.src || '').find((s) => s.indexOf('assets/index-') >= 0) || '').split('/').pop() || '';
+    const myName = (Array.from(document.scripts).map((s) => s.src || '').find((s) => s.indexOf('assets/index-') >= 0) || '').split('/').pop().split('?')[0] || ''; // v122: sem query!
     if (!myName) return;
     let stopped = false;
     const check = async () => {
@@ -3599,19 +3599,19 @@ export function App() {
             <div className="max-w-xl mx-auto space-y-1">
               <div className="flex items-center justify-center gap-2 pt-2 pb-3">
                 <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">🏆 MORRO GOLD</span>
-                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">v121</span>
+                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">v122</span>
               </div>
               <div className="rounded-2xl border border-amber-300/20 bg-amber-300/[0.06] p-3.5 mb-2">
-                <p className="text-[11px] font-black tracking-widest text-amber-300/90 mb-2">📋 O QUE TEM DE NOVO · v121</p>
+                <p className="text-[11px] font-black tracking-widest text-amber-300/90 mb-2">📋 O QUE TEM DE NOVO · v122</p>
                 <ul className="space-y-1.5 text-[12px] text-white/85 leading-relaxed">
                   <li>⚡ <b>Turbo:</b> app abre rápido e tudo abre sem atraso!</li>
                   <li>✨ <b>Menus modernos 24k:</b> abas com brilho dourado!</li>
                   <li>🧹 <b>Sem repetido:</b> celular usa só a pílula dourada!</li>
                   <li>🛍️ <b>Menu Você &amp; Mais:</b> tem Loja, Rádio e Utilidades!</li>
+                  <li>🛠️ <b>BUG CORRIGIDO:</b> app parou de atualizar toda hora!</li>
+                  <li>⚡ <b>Atualização automática:</b> agora só quando tem versão nova de verdade!</li>
                   <li>🧹 <b>Menus limpos:</b> só Início, Vibe e Rádio!</li>
-                  <li>🛍️ <b>Loja &amp; Utilidades:</b> fora dos menus (ficam na Home!)</li>
-                  <li>🗂️ <b>Categorias:</b> fora do topo!</li>
-                  <li>🏷️ <b>v121:</b> organizado do seu jeito!</li>
+                  <li>🏷️ <b>v122:</b> estável e sem reinícios bobos!</li>
                 </ul>
               </div>
               <button
