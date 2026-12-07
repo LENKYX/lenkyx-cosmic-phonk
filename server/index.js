@@ -246,6 +246,14 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '5mb' }));
 
+// === HEADERS DE SEGURANÇA (recomendação dos especialistas!) ===
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), geolocation=(), microphone=(self)');
+  next();
+});
+
 // Health check for Render / Railway / Fly.io
 app.get('/api/health', (req, res) => {
   res.json({
