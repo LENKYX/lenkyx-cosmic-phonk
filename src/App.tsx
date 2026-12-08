@@ -409,7 +409,7 @@ export function App() {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<TabId>('reels');
+  const [activeTab, setActiveTab] = useState<TabId>('radio');
   const [tabHistory, setTabHistory] = useState<TabId[]>([]);
 
   // Real-time online listeners & Daily PIX Goal
@@ -3598,86 +3598,6 @@ export function App() {
 
         
 
-        {/* CLEAN YOUTUBE-STYLE UNDERLINED TOP TAB BAR */}
-        <div className="hidden lg:block shrink-0 z-20 px-3 sm:px-5 border-b border-amber-300/15 bg-gradient-to-b from-[#17101c]/90 via-[#100d16]/88 to-[#090910]/94 backdrop-blur-2xl shadow-[0_12px_35px_rgba(0,0,0,0.36)]">
-          <div className="max-w-[1380px] mx-auto flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar border-b border-white/[0.08]">
-
-            {(
-              [
-                { id: 'catalog', label: 'Início' },
-                { id: 'reels', label: 'Vibe' },
-                { id: 'radio', label: '📻 Rádio' },
-              ] as { id: TabId; label: string }[]
-            ).map((tab) => {
-              const active = !moreSheetOpen && activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => navigateTab(tab.id)}
-                  className={`mg-tab24k py-2.5 text-[13px] whitespace-nowrap border-b-2 transition-all duration-300 shrink-0 active:scale-95 ${
-                    active
-                      ? 'mg-tab24k-on border-amber-400 text-white font-black drop-shadow-[0_0_14px_rgba(245,200,76,0.55)]'
-                      : 'mg-tab24k-off border-transparent text-slate-300/85 hover:text-white font-semibold'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
-        </div>
-
-        {/* YOUTUBE-STYLE "MAIS" CLEAN TWO-SECTION MENU */}
-        {moreSheetOpen && (
-          <div className="flex-1 overflow-y-auto bg-[#07080e] text-white px-4 sm:px-8 py-4">
-            <div className="max-w-xl mx-auto space-y-1">
-              <div className="flex items-center justify-center gap-2 pt-2 pb-3">
-                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">🏆 MORRO GOLD</span>
-                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">v125</span>
-              </div>
-              <div className="rounded-2xl border border-amber-300/20 bg-amber-300/[0.06] p-3.5 mb-2">
-                <p className="text-[11px] font-black tracking-widest text-amber-300/90 mb-2">📋 O QUE TEM DE NOVO · v125</p>
-                <ul className="space-y-1.5 text-[12px] text-white/85 leading-relaxed">
-                  <li>🎨 <b>NOVA IDENTIDADE:</b> futurista azul elétrico + violeta!</li>
-                  <li>🧊 <b>Vidro moderno</b> + partículas novas pelo app!</li>
-                  <li>🔘 <b>Botões simples e grandes:</b> fácil pra todas as idades!</li>
-                  <li>🔤 <b>Texto maior</b> e mais legível em tudo!</li>
-                  <li>♿ <b>Acessível:</b> contraste alto + toque fácil!</li>
-                  <li>🏷️ <b>v125:</b> projeto novo pra você analisar!</li></ul>
-              </div>
-              {/* 🗂️ BOTÕES VINDOS DO BANCO (src/config/botoes.ts) */}
-              {(['menu', 'destaque', 'rapidos'] as const).map((grupo, gi) => (
-                <React.Fragment key={grupo}>
-                  {gi > 0 && <div className="my-3 border-t border-white/10" />}
-                  {grupo === 'rapidos' ? (
-                    <div className="flex flex-wrap items-center gap-2 pt-1 pb-20">
-                      {BOTOES_MENU.filter((b) => b.grupo === 'rapidos' && b.condicao !== 'naoApk' || b.grupo === 'rapidos' && !isAndroidApk())
-                        .sort((a, b) => a.ordem - b.ordem)
-                        .map((b) => (
-                          <button key={b.id} type="button" onClick={() => executarBotaoMenu(b)} className={`mg24k-chip ${b.destaque ? 'mg24k-chip-ouro' : ''}`}>
-                            {renderIconeBotao(b)}
-                            {b.label}
-                          </button>
-                        ))}
-                    </div>
-                  ) : (
-                    BOTOES_MENU.filter((b) => b.grupo === grupo)
-                      .sort((a, b) => a.ordem - b.ordem)
-                      .map((b) => (
-                        <button key={b.id} type="button" onClick={() => executarBotaoMenu(b)} className="mg24k-btn-menu">
-                          {renderIconeBotao(b)}
-                          <span>{b.label}</span>
-                        </button>
-                      ))
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-        )}
-
         {/* ACTIVE VIEW CONTAINER */}
         <main id="lenkyx-main-scroll" className={`mg-lightable flex-1 overflow-y-auto overflow-x-hidden overscroll-contain w-full ${moreSheetOpen ? 'hidden' : ''}`}>
           <div className="w-full max-w-[1380px] mx-auto px-2.5 sm:px-5 pt-3">
@@ -3722,224 +3642,71 @@ export function App() {
               </div>
             ) : (
               <>
-                {activeTab === 'catalog' && (
-                  <HomeMsnView
-                    tracks={visibleTracks}
-                    onNavigateTab={(id) => navigateTab(id as TabId)}
-                  />
-                )}
+                {/* === 🎵🔥 PÁGINA ÚNICA: MÚSICAS + VIBE (tudo organizado, sem menus extras!) === */}
+                <div className="space-y-12 pb-28">
 
-                {activeTab === 'reels' && (
-                  <Suspense
-                    fallback={
-                      <div className="py-16 text-center text-xs text-cyan-300 font-semibold">
-                        Carregando o Vibe dos Cria...
-                      </div>
-                    }
-                  >
-                    <SocialShortsAndLiveView
-                      tracks={allTracksPool}
-                      initialTrack={currentTrack}
-                      user={null}
-                      initialAction={reelsAction}
-                      onGoHome={() => navigateTab('catalog')}
-                      actionNonce={reelsActionNonce}
-                      initialShortsQuery={shortsTriggerQuery}
-                      initialShortsNonce={shortsTriggerNonce}
-                      onSubscriptionsChanged={setSubscribedChannelsList}
-                      onPlayTrack={(t) => {
-                        void handlePlayTrack(t, 'v1', [t]);
-                      }}
-                      onPauseCatalogPlayer={pauseCatalogPlayer}
-                      onOpenUserAuth={() => setChatModalOpen(true)}
-                      onMinimizeReel={(short) => {
-                        setMinimizedMovie(null);
-                        setClipMinimized(false);
-                        setClipTheaterOpen(false);
-                        setMinimizedReel({
-                          id: short.id,
-                          title: short.title,
-                          creatorName: short.creator_name,
-                          youtubeVideoId: short.youtube_id,
-                          videoUrl: short.video_url,
-                        });
-                        showToast('🎬 Vibe minimizado! Continua tocando enquanto você navega.');
-                      }}
-                      onToast={showToast}
-                    />
-                  </Suspense>
-                )}
+                  <section id="sec-musicas">
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-600 text-black flex items-center justify-center text-xl">🎵</span>
+                      <h2 className="text-2xl font-black text-white">Músicas</h2>
+                    </div>
+                    <Suspense fallback={<div className="py-16 text-center text-xs text-cyan-300 font-semibold">Carregando as Músicas...</div>}>
+                      <MorroRadioView
+                        tracks={tracks}
+                        currentTrack={currentTrack}
+                        isPlaying={isPlaying}
+                        onPlayTrack={(t, q) => void handlePlayTrack(t, 'v1', q)}
+                        onOpenLyrics={(t) => setLyricsTrack(t as any)}
+                      />
+                    </Suspense>
+                  </section>
 
-                {activeTab === 'shop' && (
-                  <Suspense fallback={<div className="p-10 text-center text-amber-300 text-sm font-black">🛍️ Carregando Loja dos Cria...</div>}>
-                    <ShopCriaView
-                      settings={settings}
-                      mode={mode}
-                      initialCategory={shopInitialCategory}
-                      categoryNonce={shopCategoryNonce}
-                      onSaveSettings={handleSaveSettings}
-                      onCommentTarget={openCommentTarget}
-                      onToast={showToast}
-                    />
-                  </Suspense>
-                )}
+                  <section id="sec-vibe">
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-600 text-black flex items-center justify-center text-xl">🔥</span>
+                      <h2 className="text-2xl font-black text-white">Vibe</h2>
+                    </div>
+                    <Suspense fallback={<div className="py-16 text-center text-xs text-cyan-300 font-semibold">Carregando o Vibe dos Cria...</div>}>
+                      <SocialShortsAndLiveView
+                        tracks={allTracksPool}
+                        initialTrack={currentTrack}
+                        user={null}
+                        initialAction={reelsAction}
+                        onGoHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                        actionNonce={reelsActionNonce}
+                        initialShortsQuery={shortsTriggerQuery}
+                        initialShortsNonce={shortsTriggerNonce}
+                        onSubscriptionsChanged={setSubscribedChannelsList}
+                        onPlayTrack={(t) => {
+                          void handlePlayTrack(t, 'v1', [t]);
+                        }}
+                        onPauseCatalogPlayer={pauseCatalogPlayer}
+                        onOpenUserAuth={() => setChatModalOpen(true)}
+                        onMinimizeReel={(short) => {
+                          setMinimizedMovie(null);
+                          setClipMinimized(false);
+                          setClipTheaterOpen(false);
+                          setMinimizedReel({
+                            id: short.id,
+                            title: short.title,
+                            creatorName: short.creator_name,
+                            youtubeVideoId: short.youtube_id,
+                            videoUrl: short.video_url,
+                          });
+                          showToast('🎬 Vibe minimizado! Continua tocando enquanto você navega.');
+                        }}
+                        onToast={showToast}
+                      />
+                    </Suspense>
+                  </section>
 
-                {activeTab === 'utils' && (
-                  <Suspense fallback={<div className="p-10 text-center text-amber-300 text-sm font-black">🛠️ Carregando Utilidades...</div>}>
-                    <CommunityUtilsView onOpenPix={(o) => setOpenPixOrigin(o || 'utilidades')} />
-                  </Suspense>
-                )}
-
-                {activeTab === 'radio' && (
-                  <Suspense fallback={<div className="p-10 text-center text-amber-300 text-sm font-black">📻 Sintonizando o Rádio do Morro...</div>}>
-                    <MorroRadioView
-                      tracks={tracks}
-                      currentTrack={currentTrack}
-                      isPlaying={isPlaying}
-                      onPlayTrack={(t, q) => void handlePlayTrack(t, 'v1', q)}
-                      onOpenLyrics={(t) => setLyricsTrack(t as any)}
-                    />
-                  </Suspense>
-                )}
-
-                {activeTab === 'explore' && (
-                  <WorldExploreView
-                    initialQuery={worldTriggerQuery || globalSearch}
-                    searchNonce={worldSearchNonce}
-                    currentTrack={currentTrack}
-                    isPlaying={isPlaying}
-                    playlists={playlists}
-                    onPlayTrack={(t, queue) => {
-                      void handlePlayTrack(t, 'v1', queue);
-                    }}
-                    onWatchClip={openClipWithIntro}
-                    onAddToPlaylist={addTrackToPlaylist}
-                    onCommentTarget={openCommentTarget}
-                  />
-                )}
-
-                {activeTab === 'playlists' && (
-                  <PlaylistsView
-                    user={null}
-                    playlists={playlists}
-                    allCatalogTracks={allTracksPool}
-                    userTracks={userTracks}
-                    currentTrack={currentTrack}
-                    isPlaying={isPlaying}
-                    onPlayTrack={(t, queue) => {
-                      void handlePlayTrack(t, 'v1', queue);
-                    }}
-                    onCreatePlaylist={handleCreatePlaylist}
-                    onDeletePlaylist={handleDeletePlaylist}
-                    onRemoveFromPlaylist={handleRemoveFromPlaylist}
-                    onUploadUserTrack={handleUploadUserTrack}
-                    onDeleteUserTrack={handleDeleteUserTrack}
-                    onCommentTarget={openCommentTarget}
-                  />
-                )}
-
-                <Suspense
-                  fallback={
-                    <div className="py-16 text-center text-xs text-purple-300 font-semibold">Carregando...</div>
-                  }
-                >
-                  {activeTab === 'movies' && (
-                    <MoviesView
-                      onPauseMusic={pauseCatalogPlayer}
-                      onMovieModalChange={setWatchingMovie}
-                      volume={volume}
-                      muted={muted}
-                      onVolume={handleVolume}
-                      onToggleMute={handleToggleMute}
-                      onOpenPix={() => {
-                        setPixInitialTab('donate');
-                        setPixOpen(true);
-                      }}
-                      onEmergencyStop={handleEmergencyStop}
-                      onMinimizeMovie={(movie) => {
-                        setMinimizedReel(null);
-                        setClipMinimized(false);
-                        setClipTheaterOpen(false);
-                        setMinimizedMovie(movie);
-                        showToast('🍿 Filme minimizado! Continua tocando enquanto você navega.');
-                      }}
-                      onCommentTarget={openCommentTarget}
-                      initialMovie={pendingMovie}
-                      onConsumeInitialMovie={() => setPendingMovie(null)}
-                    />
-                  )}
-
-                  {activeTab === 'sports' && (
-                    <SportsArenaView
-                      onPauseMusic={pauseCatalogPlayer}
-                      onSportsModalChange={setWatchingMovie}
-                      volume={volume}
-                      muted={muted}
-                      onVolume={handleVolume}
-                      onToggleMute={handleToggleMute}
-                      onOpenPix={() => {
-                        setPixInitialTab('donate');
-                        setPixOpen(true);
-                      }}
-                      onEmergencyStop={handleEmergencyStop}
-                    />
-                  )}
-
-                  {activeTab === 'search' && (
-                    <CosmicSearchView
-                      initialQuery={searchViewQuery}
-                      initialPrivate={searchViewPrivate}
-                      localTracks={allTracksPool}
-                      onPlayTrack={(t, q) => void handlePlayTrack(t, 'v1', q)}
-                      onWatchClip={openClipWithIntro}
-                      onOpenMovie={(m) => {
-                        setPendingMovie(m);
-                        navigateTab('movies');
-                      }}
-                      onNavigateTab={(tab) => navigateTab(tab)}
-                      onCommentTarget={openCommentTarget}
-                      onToast={showToast}
-                    />
-                  )}
-
-                  {activeTab === 'offline' && (
-                    <OfflineTravelView
-                      currentTrack={currentTrack}
-                      isPlaying={isPlaying}
-                      offlineTrackIds={offlineTrackIds}
-                      onRefreshOfflineIds={() => setOfflineTrackIds(getOfflineTrackIds())}
-                      onPlayTrack={(t, q) => void handlePlayTrack(t, 'v1', q)}
-                      onPauseMusic={pauseCatalogPlayer}
-                      onToast={showToast}
-                    />
-                  )}
-
-                  {activeTab === 'channels' && (
-                    <CreatorChannelsView
-                      onCommentTarget={(targetId, title, ytId) => openCommentTarget(targetId, title, ytId)}
-                      onOpenLegalModal={(t = 'charter', title = '') => {
-                        setCharterTab(t);
-                        setCharterTarget(title);
-                        setCharterOpen(true);
-                      }}
-                      onPauseMusic={pauseCatalogPlayer}
-                      onToast={showToast}
-                    />
-                  )}
-
-                  {activeTab === 'studio' && (
-                    <StudioCreateView
-                      tracks={tracks}
-                      settings={settings}
-                      mode={mode}
-                      onTrackCreated={handleTrackSaved}
-                      onToggleTrackStatus={handleToggleStatus}
-                      onPauseCatalogPlayer={pauseCatalogPlayer}
-                      onSyncSuno={handleSyncSuno}
-                      onToast={showToast}
-                    />
-                  )}
-                </Suspense>
+                  <footer className="pt-8 pb-10 text-center space-y-2 border-t border-white/10">
+                    <p className="text-[11px] font-black tracking-widest text-cyan-300/90">🏆 MORRO GOLD · v126</p>
+                    <p className="text-[11px] text-white/60 leading-relaxed max-w-md mx-auto">
+                      📋 v126: tudo em uma página só — Músicas + Vibe, sem menus extras, abrindo nas Músicas!
+                    </p>
+                  </footer>
+                </div>
               </>
             )}
           </div>
@@ -4021,63 +3788,6 @@ export function App() {
         <div className="pointer-events-none fixed bottom-2 left-[calc(50%-29px)] -translate-x-1/2 z-30 flex flex-col items-center gap-1">
           <img src="/covers/morro-gold-emblema-grosso.png" alt="" className="w-10 h-10 rounded-full object-cover shadow-[0_6px_22px_rgba(255,190,50,0.5)] border border-amber-300/45" />
         </div>
-      )}
-
-      {/* CLEAN YOUTUBE-STYLE 5-SLOT MOBILE BOTTOM DOCK (Início, Shorts, Criar, Inscrições, Você) */}
-      {!watchingMovie && (
-        <nav
-          style={{ marginBottom: 'env(safe-area-inset-bottom, 0px)', marginRight: 'env(safe-area-inset-right, 0px)' }}
-          className="fixed right-2.5 bottom-3 z-40 w-[60px] mg24k-taskbar flex flex-col items-center gap-1.5 px-1.5 py-2.5 rounded-[26px] overflow-y-auto no-scrollbar"
-        >
-          <button
-            type="button"
-            onClick={() => {
-              setActiveYtChip('tudo');
-              navigateTab('catalog');
-            }}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1.5 transition ${
-              !moreSheetOpen && activeTab === 'catalog' ? 'text-white' : 'text-slate-400 hover:text-white'
-            }`}
-            title="Início"
-          >
-            <Home className="w-5 h-5" />
-            <span className="text-[10px] font-semibold">Início</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveYtChip('shorts');
-              navigateTab('reels');
-            }}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1.5 transition ${
-              !moreSheetOpen && activeTab === 'reels' && shortsTriggerQuery !== '__subscribed__'
-                ? 'text-white'
-                : 'text-slate-400 hover:text-white'
-            }`}
-            title="Vibe"
-          >
-            <Film className="w-5 h-5" />
-            <span className="text-[10px] font-semibold">Vibe</span>
-          </button>
-
-
-          <button
-            type="button"
-            onClick={() => setMoreSheetOpen((v) => !v)}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1.5 transition ${
-              moreSheetOpen ? 'text-amber-300' : 'text-slate-400 hover:text-white'
-            }`}
-            title="Você & Mais"
-          >
-            <span className={`w-6 h-6 rounded-full overflow-hidden border flex items-center justify-center ${
-              moreSheetOpen ? 'border-amber-400' : 'border-white/30'
-            }`}>
-              <img src="/covers/icon-192.png" alt="MORRO GOLD" className="w-full h-full object-cover" />
-            </span>
-            <span className="text-[10px] font-semibold">Você</span>
-          </button>
-        </nav>
       )}
 
       {/* === MODALS === */}
