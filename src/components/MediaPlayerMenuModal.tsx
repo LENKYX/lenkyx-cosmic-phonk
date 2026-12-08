@@ -210,7 +210,7 @@ export const MediaPlayerMenuModal: React.FC<Props> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[92] bg-black/85 backdrop-blur-xl flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div className="fixed inset-0 z-[92] bg-black/85 backdrop-blur-xl flex items-end sm:items-center justify-center p-0 sm:p-4 mg-nexo-menu">
       <div className="w-full sm:max-w-xl max-h-[92dvh] sm:rounded-3xl rounded-t-3xl bg-gradient-to-b from-[#0e101c] via-[#070810] to-[#04050a] border border-amber-400/35 shadow-[0_24px_90px_rgba(0,0,0,0.92)] flex flex-col overflow-hidden">
         {/* CLEAN MORRO GOLD HEADER */}
         <div className="px-4 py-3 border-b border-amber-400/20 bg-black/50 flex items-center justify-between gap-3 shrink-0">

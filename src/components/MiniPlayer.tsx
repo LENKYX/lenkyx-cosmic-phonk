@@ -487,7 +487,7 @@ export const MiniPlayer: React.FC<Props> = ({
         <div
           {...pillDrag.dragHandlers}
           style={pillDrag.style}
-          className="fixed bottom-16 md:bottom-4 right-3 z-40 flex items-center gap-2 rounded-full bg-[#161030]/95 backdrop-blur-2xl border border-amber-400/50 pl-1.5 pr-2 py-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.75)] max-w-[290px] cursor-move select-none"
+          className="fixed bottom-16 md:bottom-4 right-3 z-40 flex items-center gap-2 rounded-full bg-[#161030]/95 backdrop-blur-2xl border border-cyan-300/50 pl-1.5 pr-2 py-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.75)] max-w-[290px] cursor-move select-none"
         >
           <button
             type="button"
@@ -546,7 +546,7 @@ export const MiniPlayer: React.FC<Props> = ({
 
       {/* CLEAN ILLUMINATED COMPACT BOTTOM PLAYER BAR */}
       {!minimizedPill && (
-      <div className="fixed bottom-14 md:bottom-0 left-0 md:left-60 lg:left-64 right-0 z-40 bg-[#140e2d]/95 backdrop-blur-2xl border-t border-white/15 shadow-[0_-10px_35px_rgba(0,0,0,0.65)]">
+      <div className="fixed bottom-14 md:bottom-0 left-0 right-0 z-40 bg-[#0b1020]/92 backdrop-blur-2xl border-t border-cyan-300/25 shadow-[0_-10px_35px_rgba(34,211,238,0.10),0_-10px_35px_rgba(0,0,0,0.65)] mg-nexo-bar">
         <div
           onClick={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();

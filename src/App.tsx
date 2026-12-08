@@ -1609,6 +1609,11 @@ export function App() {
       if (currentTrackRef.current?.youtubeVideoId && !bgHandoffActiveRef.current) return;
       if (Date.now() - lastTrackStartTsRef.current < 3000) return;
 
+      // NEXO v130: a musica NUNCA muda sozinha — recomeca a mesma em loop ate voce escolher outra!
+      audio.currentTime = 0;
+      void audio.play().catch(() => {});
+      return;
+
       if (loopTrackRef.current) {
         audio.currentTime = 0;
         void audio.play().catch(() => {});
@@ -1662,8 +1667,8 @@ export function App() {
             isPlayingRef.current = true;
             syncBackgroundMediaSession({
               title: next.title,
-              artist: next.artist || 'MORRO GOLD',
-              album: next.album || 'Favela VIP',
+              artist: next.artist || 'NEXO',
+              album: next.album || 'NEXO',
               artworkUrl: next.coverUrl,
               isPlaying: true,
             });
@@ -1875,11 +1880,10 @@ export function App() {
               const ytCt = ytPlayerRef.current?.getCurrentTime?.() || 0;
               if (ytDur > 15 && ytCt > 0 && ytCt < ytDur - 5) return;
 
-              if (loopTrackRef.current) {
-                ytPlayerRef.current?.seekTo?.(0, true);
-                ytPlayerRef.current?.playVideo?.();
-                return;
-              }
+              // NEXO v130: a musica NUNCA muda sozinha — recomeca a mesma em loop!
+              ytPlayerRef.current?.seekTo?.(0, true);
+              ytPlayerRef.current?.playVideo?.();
+              return;
               setIsPlaying(false);
               isPlayingRef.current = false;
               const list = playQueueRef.current;
@@ -1917,8 +1921,8 @@ export function App() {
                       isPlayingRef.current = true;
                       syncBackgroundMediaSession({
                         title: next.title,
-                        artist: next.artist || 'MORRO GOLD',
-                        album: next.album || 'Favela VIP',
+                        artist: next.artist || 'NEXO',
+                        album: next.album || 'NEXO',
                         artworkUrl: next.coverUrl,
                         isPlaying: true,
                       });
@@ -2309,6 +2313,14 @@ export function App() {
       const audio = audioRef.current;
       if (!audio) return;
       claimMediaFocus('catalog');
+      // NEXO v130: media session em TODA reproducao — musica continua com a pagina fechada!
+      syncBackgroundMediaSession({
+        title: track.title,
+        artist: track.artist || 'NEXO',
+        album: track.album || 'NEXO',
+        artworkUrl: track.coverUrl,
+        isPlaying: true,
+      });
       const mySeq = ++playSeqRef.current;
       lastTrackStartTsRef.current = Date.now();
       userPausedRef.current = false;
@@ -3350,7 +3362,7 @@ export function App() {
             ) : (
               <>
                 {/* === 🎵🔥 PÁGINA ÚNICA: MÚSICAS + VIBE (tudo organizado, sem menus extras!) === */}
-                <div className="space-y-12 pb-28">
+                <div className="space-y-12 pb-28 w-full max-w-[1240px] mx-auto px-3 sm:px-6">
 
                   {/* === 🍻 JUKEBOX DE BAR: uma página só, música sem anúncio! === */}
                   <Suspense fallback={<div className="py-16 text-center text-xs text-cyan-300 font-semibold">Carregando o Morro Gold...</div>}>
@@ -3365,9 +3377,9 @@ export function App() {
                   </Suspense>
 
                   <footer className="pt-8 pb-10 text-center space-y-2 border-t border-white/10">
-                    <p className="text-[11px] font-black tracking-widest text-cyan-300/90">💎 NEXO · v129</p>
+                    <p className="text-[11px] font-black tracking-widest text-cyan-300/90">💎 NEXO · v130</p>
                     <p className="text-[11px] text-white/60 leading-relaxed max-w-md mx-auto">
-                      📋 v129: título NEXO corrigido de vez + logo mais leve e rápida! 💎
+                      📋 v130: fundo novo limpo + página enquadrada + música nunca muda sozinha + player no visual NEXO!
                     </p>
                   </footer>
                 </div>

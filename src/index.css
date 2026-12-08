@@ -1589,3 +1589,20 @@ nav.mg24k-taskbar button:hover {
 @media (prefers-reduced-motion: reduce) {
   body::after { animation: none !important; }
 }
+
+
+/* ===== NEXO v130 — enquadramento + player/menu com a cara do app! ===== */
+html, body { overflow-x: hidden; width: 100%; }
+.mg-nexo-bar {
+  background: linear-gradient(180deg, rgba(11, 16, 32, 0.94), rgba(5, 8, 15, 0.97));
+}
+.mg-nexo-bar .mg24k-chip,
+.mg-nexo-bar button {
+  color: #e6f9ff;
+}
+.mg-nexo-menu .rounded-3xl,
+.mg-nexo-menu .rounded-2xl {
+  background: rgba(11, 16, 32, 0.92) !important;
+  border-color: rgba(34, 211, 238, 0.25) !important;
+}
+.mg-nexo-menu .text-amber-300 { color: #22d3ee !important; }
