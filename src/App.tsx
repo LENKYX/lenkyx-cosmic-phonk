@@ -118,6 +118,7 @@ import type { ShopCat as ShopCategory } from './components/ShopCriaView';
 const ShopCriaView = React.lazy(() => import('./components/ShopCriaView').then((m) => ({ default: m.ShopCriaView })));
 const CommunityUtilsView = React.lazy(() => import('./components/CommunityUtilsView'));
 const MorroRadioView = React.lazy(() => import('./components/MorroRadioView'));
+const BarJukeboxView = React.lazy(() => import('./components/BarJukeboxView'));
 import { copyTextReliable, isAndroidApk } from './utils/androidBridge';
 import { CatalogView } from './components/CatalogView';
 const loadWorldExploreView = () => import('./components/WorldExploreView').then((m) => ({ default: m.WorldExploreView }));
@@ -3645,65 +3646,21 @@ export function App() {
                 {/* === 🎵🔥 PÁGINA ÚNICA: MÚSICAS + VIBE (tudo organizado, sem menus extras!) === */}
                 <div className="space-y-12 pb-28">
 
-                  <section id="sec-musicas">
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-600 text-black flex items-center justify-center text-xl">🎵</span>
-                      <h2 className="text-2xl font-black text-white">Músicas</h2>
-                    </div>
-                    <Suspense fallback={<div className="py-16 text-center text-xs text-cyan-300 font-semibold">Carregando as Músicas...</div>}>
-                      <MorroRadioView
-                        tracks={tracks}
-                        currentTrack={currentTrack}
-                        isPlaying={isPlaying}
-                        onPlayTrack={(t, q) => void handlePlayTrack(t, 'v1', q)}
-                        onOpenLyrics={(t) => setLyricsTrack(t as any)}
-                      />
-                    </Suspense>
-                  </section>
-
-                  <section id="sec-vibe">
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-600 text-black flex items-center justify-center text-xl">🔥</span>
-                      <h2 className="text-2xl font-black text-white">Vibe</h2>
-                    </div>
-                    <Suspense fallback={<div className="py-16 text-center text-xs text-cyan-300 font-semibold">Carregando o Vibe dos Cria...</div>}>
-                      <SocialShortsAndLiveView
-                        tracks={allTracksPool}
-                        initialTrack={currentTrack}
-                        user={null}
-                        initialAction={reelsAction}
-                        onGoHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                        actionNonce={reelsActionNonce}
-                        initialShortsQuery={shortsTriggerQuery}
-                        initialShortsNonce={shortsTriggerNonce}
-                        onSubscriptionsChanged={setSubscribedChannelsList}
-                        onPlayTrack={(t) => {
-                          void handlePlayTrack(t, 'v1', [t]);
-                        }}
-                        onPauseCatalogPlayer={pauseCatalogPlayer}
-                        onOpenUserAuth={() => setChatModalOpen(true)}
-                        onMinimizeReel={(short) => {
-                          setMinimizedMovie(null);
-                          setClipMinimized(false);
-                          setClipTheaterOpen(false);
-                          setMinimizedReel({
-                            id: short.id,
-                            title: short.title,
-                            creatorName: short.creator_name,
-                            youtubeVideoId: short.youtube_id,
-                            videoUrl: short.video_url,
-                          });
-                          showToast('🎬 Vibe minimizado! Continua tocando enquanto você navega.');
-                        }}
-                        onToast={showToast}
-                      />
-                    </Suspense>
-                  </section>
+                  {/* === 🍻 JUKEBOX DE BAR: uma página só, música sem anúncio! === */}
+                  <Suspense fallback={<div className="py-16 text-center text-xs text-cyan-300 font-semibold">Carregando o Morro Gold...</div>}>
+                    <BarJukeboxView
+                      catalogTracks={tracks}
+                      currentTrack={currentTrack}
+                      isPlaying={isPlaying}
+                      onPlayTrack={(t, q) => void handlePlayTrack(t, 'v1', q ?? [t])}
+                      onToast={showToast}
+                    />
+                  </Suspense>
 
                   <footer className="pt-8 pb-10 text-center space-y-2 border-t border-white/10">
-                    <p className="text-[11px] font-black tracking-widest text-cyan-300/90">🏆 MORRO GOLD · v126</p>
+                    <p className="text-[11px] font-black tracking-widest text-cyan-300/90">🏆 MORRO GOLD · v127</p>
                     <p className="text-[11px] text-white/60 leading-relaxed max-w-md mx-auto">
-                      📋 v126: tudo em uma página só — Músicas + Vibe, sem menus extras, abrindo nas Músicas!
+                      📋 v127: o app do seu bar! 🍻 — toca música sem anúncio, todos os estilos, com paisagens bonitas e artistas + playlists!
                     </p>
                   </footer>
                 </div>
