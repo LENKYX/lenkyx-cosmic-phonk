@@ -4951,6 +4951,23 @@ if (fs.existsSync(DIST_DIR)) {
     '/assets',
     express.static(path.join(DIST_DIR, 'assets'), { maxAge: '365d', immutable: true })
   );
+  // NEXO v129: serve o index.html com titulo/marca NEXO corrigidos em tempo de execucao
+  // (o index.html da RAIZ do GitHub pode estar desatualizado — publicamos so src/server/public!)
+  const servirIndexNexo = (res) => {
+    try {
+      let html = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
+      html = html
+        .replace(/<title>[^<]*<\/title>/, '<title>NEXO \u{1F48E} \u00b7 Sua vibe. Seu momento. \u2014 M\u00fasica e clipes para todos os gostos</title>')
+        .replaceAll('MORRO GOLD', 'NEXO')
+        .replaceAll('morro-gold-emblema-grosso.png', 'nexo-logo.png')
+        .replaceAll('?v=74', '?v=75');
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      return res.type('html').send(html);
+    } catch {
+      return res.status(404).send('index.html nao encontrado');
+    }
+  };
+  app.get(['/', '/index.html'], (req, res) => servirIndexNexo(res));
   app.use(
     express.static(DIST_DIR, {
       setHeaders: (res, filePath) => {
@@ -4964,8 +4981,7 @@ if (fs.existsSync(DIST_DIR)) {
   );
   app.get('*', (req, res) => {
     if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'Not found' });
-    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-    res.sendFile(path.join(DIST_DIR, 'index.html'));
+    servirIndexNexo(res);
   });
 }
 
@@ -4987,7 +5003,7 @@ async function boot() {
     }
   }
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`MORRO GOLD Server running on http://0.0.0.0:${PORT}`);
+    console.log(`NEXO Server running on http://0.0.0.0:${PORT}`);
     console.log(
       `Storage mode: ${isSupabaseEnabled() ? 'Supabase Cloud PostgreSQL + local cache' : 'Local JSON'} | Data dir: ${DATA_DIR}`
     );
