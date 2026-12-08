@@ -3273,7 +3273,7 @@ export function App() {
           <div className="mg-gold-sunrays" style={{ opacity: 0.4 + (updPct / 100) * 0.6 }} />
           <div className="mg-gold-border-3d" />
           <div className="fixed top-2 left-1/2 -translate-x-1/2 rounded-full px-5 py-1.5 text-[11px] font-black text-[#2a1d05] bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 shadow-[0_10px_30px_rgba(245,200,76,0.6)] border border-amber-100/70">
-            ✨ Atualização automática 24k · {Math.round(updPct)}%
+            ✨ Atualização automática · {Math.round(updPct)}%
           </div>
         </div>
       )}
@@ -3635,20 +3635,17 @@ export function App() {
             <div className="max-w-xl mx-auto space-y-1">
               <div className="flex items-center justify-center gap-2 pt-2 pb-3">
                 <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">🏆 MORRO GOLD</span>
-                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">v124</span>
+                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">v125</span>
               </div>
               <div className="rounded-2xl border border-amber-300/20 bg-amber-300/[0.06] p-3.5 mb-2">
-                <p className="text-[11px] font-black tracking-widest text-amber-300/90 mb-2">📋 O QUE TEM DE NOVO · v124</p>
+                <p className="text-[11px] font-black tracking-widest text-amber-300/90 mb-2">📋 O QUE TEM DE NOVO · v125</p>
                 <ul className="space-y-1.5 text-[12px] text-white/85 leading-relaxed">
-                  <li>⚡ <b>Turbo:</b> app abre rápido e tudo abre sem atraso!</li>
-                  <li>✨ <b>Menus modernos 24k:</b> abas com brilho dourado!</li>
-                  <li>🧹 <b>Sem repetido:</b> celular usa só a pílula dourada!</li>
-                  <li>🛍️ <b>Menu Você &amp; Mais:</b> tem Loja, Rádio e Utilidades!</li>
-                  <li>🗂️ <b>BANCO DE BOTÕES:</b> todos organizados num lugar só!</li>
-                  <li>🪙 <b>Botões novos:</b> linhas de vidro dourado + pílulas douradas!</li>
-                  <li>🎛️ <b>Fácil de mexer:</b> adicionar botão = 1 linha nova!</li>
-                  <li>🏷️ <b>v124:</b> botões organizados e mais bonitos!</li>
-                </ul>
+                  <li>🎨 <b>NOVA IDENTIDADE:</b> futurista azul elétrico + violeta!</li>
+                  <li>🧊 <b>Vidro moderno</b> + partículas novas pelo app!</li>
+                  <li>🔘 <b>Botões simples e grandes:</b> fácil pra todas as idades!</li>
+                  <li>🔤 <b>Texto maior</b> e mais legível em tudo!</li>
+                  <li>♿ <b>Acessível:</b> contraste alto + toque fácil!</li>
+                  <li>🏷️ <b>v125:</b> projeto novo pra você analisar!</li></ul>
               </div>
               {/* 🗂️ BOTÕES VINDOS DO BANCO (src/config/botoes.ts) */}
               {(['menu', 'destaque', 'rapidos'] as const).map((grupo, gi) => (

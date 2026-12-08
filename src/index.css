@@ -1431,3 +1431,161 @@ button:active { transform: scale(.965); }
 @media (prefers-reduced-motion: reduce) {
   .mg24k-btn-menu, .mg24k-btn-menu::after, .mg24k-btn-menu::before, .mg24k-chip { transition: none !important; transform: none !important; }
 }
+
+/* ================= 🎨 NOVA IDENTIDADE FUTURISTA v125 (SEM DOURADO!) =================
+   Paleta: fundo azul-noite profundo + elétrico cyan + violeta.
+   Botões simples e grandes — fácil pra todas as idades! */
+
+/* --- REMAPEAMENTO GLOBAL: dourado (amber/yellow) → elétrico --- */
+[class*="text-amber-100"], [class*="text-amber-200"] { color: #a5f3fc !important; }
+[class*="text-amber-300"] { color: #67e8f9 !important; }
+[class*="text-amber-400"], [class*="text-amber-500"] { color: #22d3ee !important; }
+[class*="text-amber-600"], [class*="text-amber-700"], [class*="text-amber-800"], [class*="text-amber-900"] { color: #0e7490 !important; }
+[class*="text-yellow-300"], [class*="text-yellow-400"] { color: #a78bfa !important; }
+[class*="text-yellow-500"], [class*="text-yellow-600"] { color: #8b5cf6 !important; }
+
+[class*="bg-amber-100"], [class*="bg-amber-200"] { background-color: rgba(165, 243, 252, .14) !important; }
+[class*="bg-amber-300"], [class*="bg-amber-400"], [class*="bg-amber-500"] { background-color: rgba(34, 211, 238, .18) !important; }
+[class*="bg-amber-600"], [class*="bg-amber-700"], [class*="bg-amber-800"] { background-color: rgba(8, 145, 178, .28) !important; }
+[class*="bg-yellow-400"], [class*="bg-yellow-500"] { background-color: rgba(167, 139, 250, .22) !important; }
+
+[class*="border-amber-100"], [class*="border-amber-200"], [class*="border-amber-300"] { border-color: rgba(103, 232, 249, .32) !important; }
+[class*="border-amber-400"], [class*="border-amber-500"] { border-color: rgba(34, 211, 238, .55) !important; }
+[class*="border-amber-600"], [class*="border-amber-700"] { border-color: rgba(8, 145, 178, .55) !important; }
+[class*="border-yellow-400"], [class*="border-yellow-500"] { border-color: rgba(167, 139, 250, .5) !important; }
+
+/* Gradientes dourados → gradiente elétrico cyan→violeta */
+[class*="from-amber"], [class*="via-amber"], [class*="to-amber"],
+[class*="from-yellow"], [class*="via-yellow"], [class*="to-yellow"] {
+  background-image: linear-gradient(135deg, #22d3ee 0%, #818cf8 52%, #a78bfa 100%) !important;
+}
+
+/* --- FUNDO NOVO: azul-noite + auroras cyan/violeta --- */
+body {
+  background:
+    radial-gradient(1100px 520px at 82% -8%, rgba(34, 211, 238, .12), transparent 62%),
+    radial-gradient(900px 480px at -12% 108%, rgba(167, 139, 250, .11), transparent 60%),
+    linear-gradient(180deg, #0b1020 0%, #070b16 52%, #05080f 100%) !important;
+  background-attachment: fixed !important;
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Inter', Roboto, sans-serif;
+  font-size: 16px;
+}
+
+/* --- PARTÍCULAS NOVAS: elétricas (substituem as douradas!) --- */
+body::after {
+  opacity: .55;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, rgba(103, 232, 249, .6), transparent 60%),
+    radial-gradient(1.6px 1.6px at 78% 12%, rgba(167, 139, 250, .5), transparent 60%),
+    radial-gradient(1.8px 1.8px at 58% 42%, rgba(103, 232, 249, .45), transparent 60%),
+    radial-gradient(1.4px 1.4px at 28% 66%, rgba(167, 139, 250, .5), transparent 60%),
+    radial-gradient(2px 2px at 86% 74%, rgba(103, 232, 249, .42), transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 88%, rgba(167, 139, 250, .46), transparent 60%),
+    radial-gradient(1.7px 1.7px at 68% 58%, rgba(103, 232, 249, .35), transparent 60%),
+    radial-gradient(1.3px 1.3px at 8% 44%, rgba(167, 139, 250, .4), transparent 60%);
+  animation: mg24k-drift 26s ease-in-out infinite alternate;
+}
+
+/* --- VIDRO NOVO (sem ouro!) --- */
+.mg-glass-24k, nav.mg24k-taskbar {
+  background: linear-gradient(165deg, rgba(16, 22, 44, .78), rgba(9, 13, 26, .88)) !important;
+  border: 1px solid rgba(103, 232, 249, .28) !important;
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, .05),
+    0 12px 36px rgba(0, 0, 0, .5),
+    0 0 28px rgba(34, 211, 238, .12) !important;
+}
+nav.mg24k-taskbar button:hover {
+  background: rgba(34, 211, 238, .16) !important;
+  box-shadow: 0 0 18px rgba(34, 211, 238, .3);
+}
+
+/* --- ABAS: brilho elétrico --- */
+.mg-tab24k::after {
+  background: linear-gradient(90deg, transparent, #22d3ee, #a5f3fc, #22d3ee, transparent) !important;
+}
+.mg-tab24k-on::after { box-shadow: 0 0 20px rgba(34, 211, 238, .8) !important; }
+.mg-tab24k-on { filter: drop-shadow(0 0 12px rgba(34, 211, 238, .5)) !important; }
+
+/* --- 🔘 BOTÕES SIMPLES E GRANDES (todas as idades!) --- */
+.mg24k-btn-menu {
+  min-height: 58px;
+  padding: 1.15rem 1.1rem;
+  font-size: 16px;
+  font-weight: 600;
+  gap: 1.25rem;
+  border-radius: 20px;
+  background: linear-gradient(120deg, rgba(34, 211, 238, .07), rgba(167, 139, 250, .05));
+  border: 1px solid rgba(103, 232, 249, .18);
+}
+.mg24k-btn-menu::before {
+  background: linear-gradient(180deg, transparent, #22d3ee, transparent) !important;
+}
+.mg24k-btn-menu:hover {
+  border-color: rgba(34, 211, 238, .45) !important;
+  background: linear-gradient(120deg, rgba(34, 211, 238, .14), rgba(167, 139, 250, .08)) !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .35), 0 0 22px rgba(34, 211, 238, .16) !important;
+}
+.mg24k-btn-menu::after {
+  background: linear-gradient(105deg, transparent 36%, rgba(165, 243, 252, .14) 50%, transparent 64%) !important;
+}
+
+.mg24k-chip {
+  min-height: 48px;
+  padding: .75rem 1.25rem;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, .1) !important;
+  border: 1px solid rgba(103, 232, 249, .3) !important;
+}
+.mg24k-chip:hover {
+  border-color: rgba(34, 211, 238, .55) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .35), 0 0 18px rgba(34, 211, 238, .22) !important;
+}
+.mg24k-chip-ouro {
+  background: linear-gradient(135deg, #22d3ee, #818cf8 55%, #a78bfa) !important;
+  color: #06111f !important;
+  border-color: rgba(165, 243, 252, .5) !important;
+  box-shadow: 0 6px 20px rgba(34, 211, 238, .35) !important;
+}
+
+/* Botão de ouro antigo → elétrico */
+.mg-btn-24k {
+  background: linear-gradient(135deg, #22d3ee 0%, #818cf8 55%, #a78bfa 100%) !important;
+  color: #06111f !important;
+  box-shadow: 0 6px 22px rgba(34, 211, 238, .32), inset 0 1px 0 rgba(255, 255, 255, .35) !important;
+}
+
+/* Sheet/menu: filete elétrico */
+.mg-sheet24k { border-radius: 18px; }
+.mg-sheet24k::after {
+  background: linear-gradient(180deg, transparent, #22d3ee, transparent) !important;
+}
+.mg-sheet24k:hover {
+  background: linear-gradient(90deg, rgba(34, 211, 238, .12), rgba(167, 139, 250, .05)) !important;
+}
+
+/* Títulos: gradiente claro→violeta (sem ouro!) */
+.mg-gold-title, .mg24k-taskbar + * h2 {
+  background: linear-gradient(180deg, #e0f2fe 8%, #67e8f9 55%, #a78bfa 100%) !important;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* Acessibilidade: foco VISÍVEL forte + seleção + barras */
+:focus-visible {
+  outline: 3px solid #22d3ee !important;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+::selection { background: rgba(34, 211, 238, .85); color: #06111f; }
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(34, 211, 238, .6), rgba(139, 92, 246, .5)) !important;
+}
+
+/* Vozes/emojis de ouro nos textos de versão: nada a fazer (texto comum) */
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none !important; }
+}
