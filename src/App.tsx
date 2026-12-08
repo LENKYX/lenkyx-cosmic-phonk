@@ -3365,9 +3365,9 @@ export function App() {
                   </Suspense>
 
                   <footer className="pt-8 pb-10 text-center space-y-2 border-t border-white/10">
-                    <p className="text-[11px] font-black tracking-widest text-cyan-300/90">💎 NEXO · v128</p>
+                    <p className="text-[11px] font-black tracking-widest text-cyan-300/90">💎 NEXO · v129</p>
                     <p className="text-[11px] text-white/60 leading-relaxed max-w-md mx-auto">
-                      📋 v128: NEXO nasceu! Sua vibe. Seu momento. — cards de gêneros, música e clipes, tudo funcionando!
+                      📋 v129: título NEXO corrigido de vez + logo mais leve e rápida! 💎
                     </p>
                   </footer>
                 </div>
