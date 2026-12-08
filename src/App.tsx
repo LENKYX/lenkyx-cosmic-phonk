@@ -135,6 +135,7 @@ import {
 } from './components/FuturisticFeaturesModal';
 const loadLyricsKaraokeModal = () => import('./components/LyricsKaraokeModal').then((m) => ({ default: m.LyricsKaraokeModal }));
 const LyricsKaraokeModal = React.lazy(loadLyricsKaraokeModal);
+import { BOTOES_MENU, type BotaoMenu } from './config/botoes';
 import HomeMsnView from './components/HomeMsnView';
 import PrivacyTermsModal from './components/PrivacyTermsModal';
 import SellerPanelModal from './components/SellerPanelModal';
@@ -328,6 +329,41 @@ export function App() {
     const tm = window.setTimeout(() => void check(), 7000);
     return () => { stopped = true; window.clearInterval(iv); window.clearTimeout(tm); document.removeEventListener('visibilitychange', onVis); };
   }, [runSiteUpdate]);
+
+  // === 🗂️ BANCO DE BOTÕES (src/config/botoes.ts) — tudo organizado em um lugar só! ===
+  const renderIconeBotao = (b: BotaoMenu) => {
+    const mapa: Record<string, React.ComponentType<{ className?: string }>> = {
+      Radio, Clapperboard, TrendingUp, Mic, Headphones, Car, Crown, Wand2, Music, Share2, Scale, Download,
+    };
+    const Ico = mapa[b.icone];
+    if (b.badge === 'ouro') {
+      return <span className="w-6 h-6 rounded-md bg-gradient-to-br from-amber-400 to-yellow-600 text-black flex items-center justify-center shrink-0"><Ico className="w-3.5 h-3.5" /></span>;
+    }
+    if (b.badge === 'rosa') {
+      return <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center shrink-0"><Ico className="w-3.5 h-3.5" /></span>;
+    }
+    if (b.badge === 'roxa') {
+      return <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-violet-500 to-purple-700 text-white flex items-center justify-center shrink-0"><Ico className="w-3.5 h-3.5" /></span>;
+    }
+    return <Ico className="w-5 h-5 text-white shrink-0" />;
+  };
+
+  const executarBotaoMenu = (b: BotaoMenu) => {
+    if (b.acao === 'tab') { navigateTab(b.alvo as TabId); return; }
+    setMoreSheetOpen(false);
+    switch (b.acao) {
+      case 'futuristic': openFuturisticFeature(b.alvo as FuturisticTab); break;
+      case 'pix': setPixInitialTab('vip'); setPixOpen(true); break;
+      case 'share':
+        setShareTrack(null);
+        setShareOpen(true);
+        try { const voz = new Audio('/audio/compartilha-crias.mp3'); void voz.play().catch(() => {}); } catch { /* ok */ }
+        break;
+      case 'legal': setLegalOpen(true); break;
+      case 'charter': setCharterTab('charter'); setCharterOpen(true); break;
+      case 'baixar': void handleOneClickPcDownload(); break;
+    }
+  };
 
   const [catRowOpen, setCatRowOpen] = useState(false);
 
@@ -3599,177 +3635,48 @@ export function App() {
             <div className="max-w-xl mx-auto space-y-1">
               <div className="flex items-center justify-center gap-2 pt-2 pb-3">
                 <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">🏆 MORRO GOLD</span>
-                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">v123</span>
+                <span className="px-3 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-[11px] font-black tracking-widest text-amber-300/90">v124</span>
               </div>
               <div className="rounded-2xl border border-amber-300/20 bg-amber-300/[0.06] p-3.5 mb-2">
-                <p className="text-[11px] font-black tracking-widest text-amber-300/90 mb-2">📋 O QUE TEM DE NOVO · v123</p>
+                <p className="text-[11px] font-black tracking-widest text-amber-300/90 mb-2">📋 O QUE TEM DE NOVO · v124</p>
                 <ul className="space-y-1.5 text-[12px] text-white/85 leading-relaxed">
                   <li>⚡ <b>Turbo:</b> app abre rápido e tudo abre sem atraso!</li>
                   <li>✨ <b>Menus modernos 24k:</b> abas com brilho dourado!</li>
                   <li>🧹 <b>Sem repetido:</b> celular usa só a pílula dourada!</li>
                   <li>🛍️ <b>Menu Você &amp; Mais:</b> tem Loja, Rádio e Utilidades!</li>
-                  <li>✨ <b>NOVO VISUAL 24k FUTURISTA:</b> vidro dourado + partículas!</li>
-                  <li>🌌 <b>Fundo cósmico</b> com brilho dourado ambiente!</li>
-                  <li>💊 <b>Pílula dourada</b> com anel de brilho novo!</li>
-                  <li>🏷️ <b>v123:</b> conceito aprovado por você, implementado!</li>
+                  <li>🗂️ <b>BANCO DE BOTÕES:</b> todos organizados num lugar só!</li>
+                  <li>🪙 <b>Botões novos:</b> linhas de vidro dourado + pílulas douradas!</li>
+                  <li>🎛️ <b>Fácil de mexer:</b> adicionar botão = 1 linha nova!</li>
+                  <li>🏷️ <b>v124:</b> botões organizados e mais bonitos!</li>
                 </ul>
               </div>
-              <button
-                type="button"
-                onClick={() => navigateTab('radio')}
-                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
-              >
-                <span className="w-5 h-5 flex items-center justify-center text-lg leading-none shrink-0">📻</span>
-                <span>📻 Rádio do Morro</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigateTab('movies')}
-                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
-              >
-                <Clapperboard className="w-5 h-5 text-white shrink-0" />
-                <span>Filmes & Séries</span>
-              </button>
-
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMoreSheetOpen(false);
-                  openFuturisticFeature('wrapped');
-                }}
-                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
-              >
-                <TrendingUp className="w-5 h-5 text-white shrink-0" />
-                <span>Paradas & Top BR</span>
-              </button>
-
-              
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMoreSheetOpen(false);
-                  openFuturisticFeature('shazam');
-                }}
-                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
-              >
-                <Mic className="w-5 h-5 text-white shrink-0" />
-                <span>Podcasts & Radar Som</span>
-              </button>
-
-              
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMoreSheetOpen(false);
-                  openFuturisticFeature('jam');
-                }}
-                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
-              >
-                <Headphones className="w-5 h-5 text-white shrink-0" />
-                <span>Ouvir Junto (Sala Festa)</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigateTab('offline')}
-                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
-              >
-                <Car className="w-5 h-5 text-white shrink-0" />
-                <span>Som Offline</span>
-              </button>
-
-              <div className="my-3 border-t border-white/10" />
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMoreSheetOpen(false);
-                  setPixInitialTab('vip');
-                  setPixOpen(true);
-                }}
-                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
-              >
-                <span className="w-6 h-6 rounded-md bg-gradient-to-br from-amber-400 to-yellow-600 text-black flex items-center justify-center shrink-0">
-                  <Crown className="w-3.5 h-3.5" />
-                </span>
-                <span>MORRO GOLD VIP & PIX</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigateTab('studio')}
-                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
-              >
-                <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center shrink-0">
-                  <Wand2 className="w-3.5 h-3.5" />
-                </span>
-                <span>MORRO GOLD Studio</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigateTab('playlists')}
-                className="mg-sheet24k w-full py-3.5 px-2 rounded-xl hover:bg-white/[0.06] flex items-center gap-5 text-[15px] font-medium text-white transition"
-              >
-                <span className="w-6 h-6 rounded-full bg-gradient-to-br from-red-500 to-rose-600 text-white flex items-center justify-center shrink-0">
-                  <Music className="w-3.5 h-3.5" />
-                </span>
-                <span>MORRO GOLD Music</span>
-              </button>
-
-              
-
-              <div className="my-3 border-t border-white/10" />
-
-              <div className="flex flex-wrap items-center gap-2 pt-1 pb-20">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMoreSheetOpen(false);
-                    setShareTrack(null);
-                    setShareOpen(true);
-                try { const voz = new Audio('/audio/compartilha-crias.mp3'); void voz.play().catch(() => {}); } catch { /* ok */ }
-                  }}
-                  className="px-4 py-2 rounded-full lux-btn-obsidian text-xs font-bold flex items-center gap-1.5"
-                >
-                  <Share2 className="w-3.5 h-3.5 text-cyan-300" /> Convidar
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMoreSheetOpen(false);
-                    setLegalOpen(true);
-                  }}
-                  className="px-4 py-2 rounded-full lux-btn-obsidian text-xs font-bold flex items-center gap-1.5"
-                >
-                  <Scale className="w-3.5 h-3.5 text-amber-300" /> Termos
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMoreSheetOpen(false);
-                    setCharterTab('charter');
-                    setCharterOpen(true);
-                  }}
-                  className="px-4 py-2 rounded-full lux-btn-obsidian text-xs font-bold flex items-center gap-1.5"
-                >
-                  <Scale className="w-3.5 h-3.5 text-emerald-300" /> Direitos & Licenças
-                </button>
-                {!isAndroidApk() && (
-                  <button
-                    type="button"
-                    onClick={() => void handleOneClickPcDownload()}
-                    className="px-4 py-2 rounded-full lux-btn-gold text-xs font-black flex items-center gap-1.5"
-                  >
-                    <Download className="w-3.5 h-3.5" /> Baixar App
-                  </button>
-                )}
-              </div>
+              {/* 🗂️ BOTÕES VINDOS DO BANCO (src/config/botoes.ts) */}
+              {(['menu', 'destaque', 'rapidos'] as const).map((grupo, gi) => (
+                <React.Fragment key={grupo}>
+                  {gi > 0 && <div className="my-3 border-t border-white/10" />}
+                  {grupo === 'rapidos' ? (
+                    <div className="flex flex-wrap items-center gap-2 pt-1 pb-20">
+                      {BOTOES_MENU.filter((b) => b.grupo === 'rapidos' && b.condicao !== 'naoApk' || b.grupo === 'rapidos' && !isAndroidApk())
+                        .sort((a, b) => a.ordem - b.ordem)
+                        .map((b) => (
+                          <button key={b.id} type="button" onClick={() => executarBotaoMenu(b)} className={`mg24k-chip ${b.destaque ? 'mg24k-chip-ouro' : ''}`}>
+                            {renderIconeBotao(b)}
+                            {b.label}
+                          </button>
+                        ))}
+                    </div>
+                  ) : (
+                    BOTOES_MENU.filter((b) => b.grupo === grupo)
+                      .sort((a, b) => a.ordem - b.ordem)
+                      .map((b) => (
+                        <button key={b.id} type="button" onClick={() => executarBotaoMenu(b)} className="mg24k-btn-menu">
+                          {renderIconeBotao(b)}
+                          <span>{b.label}</span>
+                        </button>
+                      ))
+                  )}
+                </React.Fragment>
+              ))}
             </div>
           </div>
         )}
